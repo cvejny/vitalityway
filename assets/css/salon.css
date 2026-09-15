@@ -1,0 +1,261 @@
+/* ============================================================
+   Vitality Way — SALON — zeleno-bílý design
+   ============================================================ */
+
+.salon {
+  --c-bg: #ffffff;
+  --c-text: #33402e;
+  --c-green: #4f7d4a;
+  --c-green-dark: #34592f;
+  --c-green-soft: #eef4ea;
+  --c-green-softer: #f5f9f2;
+  --c-muted: #6d7a66;
+  --accent: var(--c-green);
+}
+
+/* header */
+.salon .site-header { background: rgba(255, 255, 255, 0.8); }
+.salon .nav__brand { color: #4f7a3d; }
+.salon .nav__links a { color: var(--c-text); }
+.salon .nav__links a:hover { color: var(--c-green); }
+.salon .nav__toggle { color: var(--c-green-dark); }
+
+.accent { color: var(--c-green); }
+
+/* buttons */
+.btn--filled {
+  background: var(--c-green);
+  color: #fff;
+  box-shadow: 0 12px 28px -10px var(--c-green);
+}
+.btn--filled:hover { background: var(--c-green-dark); box-shadow: 0 18px 34px -12px var(--c-green-dark); }
+.btn--ghost {
+  border-color: rgba(79, 125, 74, 0.4);
+  color: var(--c-green-dark);
+}
+.btn--ghost:hover { background: var(--c-green-soft); border-color: var(--c-green); }
+
+/* ---------- HERO ---------- */
+.s-hero {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--c-green-soft), transparent 55%),
+    linear-gradient(180deg, var(--c-green-softer) 0%, #ffffff 100%);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem);
+  overflow: hidden;
+}
+.s-hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.s-hero__eyebrow { color: var(--c-green); margin-bottom: 1.2rem; }
+.s-hero__title {
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  color: var(--c-green-dark);
+  letter-spacing: -0.01em;
+}
+.s-hero__title em { font-style: italic; font-weight: 500; color: var(--c-green); }
+.s-hero__lead {
+  margin-top: 1.5rem;
+  max-width: 520px;
+  color: var(--c-muted);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.8;
+}
+.s-hero__actions {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.s-hero__visual { position: relative; }
+.s-hero__photo { aspect-ratio: 4 / 5; border-radius: 26px; }
+.s-hero__leaf {
+  position: absolute;
+  inset: auto -22px -22px auto;
+  width: 120px; height: 120px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--c-green);
+  opacity: 0.14;
+  z-index: -1;
+}
+
+/* ---------- photo placeholders ---------- */
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--c-green);
+  background:
+    repeating-linear-gradient(-45deg, rgba(79,125,74,0.05) 0 12px, transparent 12px 24px),
+    var(--c-green-soft);
+  border: 1.5px dashed rgba(79, 125, 74, 0.35);
+  border-radius: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  min-height: 160px;
+}
+.photo-placeholder svg { width: 44px; height: 44px; opacity: 0.7; }
+.photo-placeholder--portrait { aspect-ratio: 4 / 5; }
+
+/* ---------- O MNĚ ---------- */
+.o-mne__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.o-mne__text h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  color: var(--c-green-dark);
+  margin: 0.6rem 0 1.4rem;
+}
+.o-mne__text p { color: var(--c-muted); margin-bottom: 1.1rem; font-size: 1.04rem; line-height: 1.8; }
+.o-mne__sign {
+  font-family: var(--font-script);
+  font-size: 1.7rem !important;
+  color: var(--c-green) !important;
+  margin-top: 0.4rem;
+}
+
+/* ---------- SLUŽBY ---------- */
+.sluzby { background: var(--c-green-softer); }
+.sluzby .section__head h2 { color: var(--c-green-dark); }
+.sluzby__intro { color: var(--c-muted); margin-top: 1rem; }
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.service {
+  background: #fff;
+  border: 1px solid rgba(79, 125, 74, 0.12);
+  border-radius: var(--radius);
+  padding: 2rem 1.7rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.service:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.service__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: var(--c-green-soft);
+  color: var(--c-green);
+  font-size: 1.5rem;
+}
+.service h3 { color: var(--c-green-dark); font-size: 1.2rem; margin-bottom: 0.55rem; }
+.service p { color: var(--c-muted); font-size: 0.96rem; line-height: 1.65; }
+.sluzby__products {
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  text-align: center;
+  color: var(--c-muted);
+  font-size: 0.98rem;
+  max-width: 780px;
+  margin-inline: auto;
+  line-height: 1.7;
+}
+.sluzby__products strong { color: var(--c-green-dark); font-weight: 600; }
+
+/* ---------- GALERIE ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 1.8vw, 1.4rem);
+}
+.gallery-grid__item { aspect-ratio: 1 / 1; min-height: 0; }
+
+/* ---------- KONTAKT ---------- */
+.kontakt { background: linear-gradient(180deg, #ffffff, var(--c-green-softer)); }
+.kontakt__card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(79, 125, 74, 0.14);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--shadow-md);
+}
+.kontakt__info h2 { color: var(--c-green-dark); font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin: 0.5rem 0 1rem; }
+.kontakt__lead { color: var(--c-muted); margin-bottom: 1.8rem; }
+.kontakt__list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+.kontakt__list li { display: flex; align-items: center; gap: 1rem; font-size: 1.08rem; }
+.kontakt__list a:hover { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
+.kontakt__ico {
+  flex: none;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--c-green-soft);
+  color: var(--c-green);
+  font-size: 1.15rem;
+}
+.kontakt__list li small { display: block; color: var(--c-muted); font-size: 0.82rem; margin-top: 0.2rem; }
+.kontakt__list li span { line-height: 1.4; }
+.kontakt__maplink-inline {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--c-green);
+}
+.kontakt__maplink-inline:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.kontakt__hours {
+  align-self: stretch;
+  background:
+    radial-gradient(120% 100% at 100% 0, rgba(79,125,74,0.14), transparent 60%),
+    var(--c-green-soft);
+  border: 1px solid rgba(79, 125, 74, 0.16);
+  border-radius: var(--radius);
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+}
+.kontakt__hours h3 { color: var(--c-green-dark); font-size: 1.25rem; margin-bottom: 1rem; }
+.hours-list { list-style: none; display: flex; flex-direction: column; }
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(79, 125, 74, 0.16);
+  font-size: 1rem;
+}
+.hours-list li:last-child { border-bottom: 0; }
+.hours-list li span:first-child { color: var(--c-green-dark); font-weight: 600; }
+.hours-list li span:last-child { color: var(--c-muted); }
+.hours-list li.is-closed span:last-child { color: #b06a6a; font-style: italic; }
+
+/* ---------- FOOTER ---------- */
+.salon-footer { background: var(--c-green-dark); color: rgba(255,255,255,0.82); }
+.salon-footer .container { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.salon-footer__logo { width: 52px; margin-bottom: 0.5rem; }
+.salon-footer a { color: #fff; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .services { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 780px) {
+  .s-hero__inner { grid-template-columns: 1fr; }
+  .s-hero__visual { max-width: 420px; margin-inline: auto; width: 100%; }
+  .o-mne__grid { grid-template-columns: 1fr; }
+  .o-mne__photo { max-width: 360px; }
+  .kontakt__card { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .services { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
