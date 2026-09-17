@@ -1,8 +1,7 @@
 /* ============================================================
    Vitality Way — základní (sdílené) styly
-   ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap');
+   ============================================================
+   Fonty se načítají přes <link> v <head> každé stránky. */
 
 *,
 *::before,
@@ -13,13 +12,11 @@
 }
 
 :root {
-  --font-serif: 'Playfair Display', 'Georgia', serif;
   --font-sans: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
   --font-script: 'Dancing Script', cursive;
 
   --maxw: 1180px;
   --radius: 18px;
-  --radius-sm: 12px;
   --shadow-sm: 0 6px 24px rgba(30, 40, 45, 0.08);
   --shadow-md: 0 18px 50px rgba(30, 40, 45, 0.14);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,9 +43,36 @@ img {
   display: block;
 }
 
+address {
+  font-style: normal;
+}
+
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* viditelné zaměření pro ovládání klávesnicí */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* přeskočení na hlavní obsah */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: #4f7a3d;
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0 0 10px 10px;
+  font-weight: 600;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus {
+  top: 0;
 }
 
 h1, h2, h3 {
@@ -156,7 +180,7 @@ h1, h2, h3 {
   transition: transform 0.35s var(--ease);
 }
 .nav__links a:hover::after,
-.nav__links a.is-active::after {
+.nav__links a:focus-visible::after {
   transform: scaleX(1);
 }
 .nav__toggle {
@@ -192,20 +216,22 @@ h1, h2, h3 {
   margin-top: 0.6rem;
 }
 
-/* ---- Reveal on scroll ---- */
-.reveal {
+/* ---- Odhalování při scrollu (progresivní vylepšení) ----
+   Bez aktivního JS je obsah rovnou viditelný; skrývá se jen pod .js,
+   takže se stránka nikdy nezobrazí prázdná, kdyby JS selhal. */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
   html { scroll-behavior: auto; }
 }
 

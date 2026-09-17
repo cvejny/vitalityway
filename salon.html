@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7d4a" />
   <title>Salon — Vitality Way</title>
   <meta name="description" content="Kosmetický salon Vitality Way v Praze 5. Kosmetika, manikúra, pedikúra a depilace — péče o pleť i tělo v souvislostech. Věra Formanová." />
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
-  <link rel="stylesheet" href="assets/css/base.css?v=6" />
-  <link rel="stylesheet" href="assets/css/salon.css?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/css/base.css?v=7" />
+  <link rel="stylesheet" href="assets/css/salon.css?v=7" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="salon">
+  <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
   <header class="site-header">
     <div class="container">
@@ -31,6 +37,8 @@
       </nav>
     </div>
   </header>
+
+  <main id="main">
 
   <!-- ---------- HERO ---------- -->
   <section class="s-hero">
@@ -187,17 +195,19 @@
         <p class="eyebrow accent">Kontakt</p>
         <h2>Objednejte se</h2>
         <p class="kontakt__lead">Rezervace a konzultace ráda vyřídím e-mailem. Přijďte se nechat hýčkat a načerpat novou energii.</p>
-        <ul class="kontakt__list">
-          <li>
-            <span class="kontakt__ico" aria-hidden="true">✉</span>
-            <a href="mailto:vformanova@centrum.cz">vformanova@centrum.cz</a>
-          </li>
-          <li>
-            <span class="kontakt__ico" aria-hidden="true">⌖</span>
-            <span>Hvězdářská 512/4, 159 00 Praha 5<br /><small>Parkování přímo u salonu</small></span>
-          </li>
-        </ul>
-        <a class="kontakt__maplink-inline" href="https://mapy.cz/?q=Hvězdářská%20512/4%20Praha%205" target="_blank" rel="noopener">Zobrazit na mapě →</a>
+        <address class="kontakt__addr">
+          <ul class="kontakt__list">
+            <li>
+              <span class="kontakt__ico" aria-hidden="true">✉</span>
+              <a href="mailto:vformanova@centrum.cz">vformanova@centrum.cz</a>
+            </li>
+            <li>
+              <span class="kontakt__ico" aria-hidden="true">⌖</span>
+              <span>Hvězdářská 512/4, 159 00 Praha 5<br /><small>Parkování přímo u salonu</small></span>
+            </li>
+          </ul>
+          <a class="kontakt__maplink-inline" href="https://mapy.cz/?q=Hvězdářská%20512/4%20Praha%205" target="_blank" rel="noopener noreferrer">Zobrazit na mapě →</a>
+        </address>
       </div>
 
       <div class="kontakt__hours">
@@ -213,6 +223,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="site-footer salon-footer">
     <div class="container">
       <img src="assets/img/logo.png" alt="" class="salon-footer__logo" />
@@ -221,6 +233,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=7"></script>
 </body>
 </html>
