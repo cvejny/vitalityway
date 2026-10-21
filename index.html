@@ -3,86 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#547680" />
-  <title>Vitality Way — celostní péče o pleť</title>
-  <meta name="description" content="Vitality Way — kosmetický salon a vzdělávání pro profesionální kosmetičky. Celostní přístup k péči o pleť." />
+  <meta name="theme-color" content="#4f7d4a" />
+  <title>Vitality Way — kosmetický salon Praha 5</title>
+  <meta name="description" content="Kosmetický salon Vitality Way v Praze 5. Kosmetika, manikúra, pedikúra a depilace — péče o pleť i tělo v souvislostech. Věra Formanová." />
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/base.css?v=7" />
-  <link rel="stylesheet" href="assets/css/home.css?v=8" />
+  <link rel="stylesheet" href="assets/css/base.css?v=8" />
+  <link rel="stylesheet" href="assets/css/salon.css?v=8" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="home">
+<body class="salon">
   <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
-  <!-- Logo watermark in background -->
-  <div class="hero-bg" aria-hidden="true">
-    <img src="assets/img/logo.png" alt="" class="hero-bg__logo" />
-    <span class="blob blob--green"></span>
-    <span class="blob blob--teal"></span>
-  </div>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="index.html" class="nav__brand">
+          <img src="assets/img/logo.png" alt="" />
+          <span>Vitality Way</span>
+        </a>
+        <ul class="nav__links">
+          <li><a href="#o-mne">O mně</a></li>
+          <li><a href="#sluzby">Služby</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="vzdelavani.html" class="nav__cta">Kurz pro kosmetičky</a></li>
+        </ul>
+        <button class="nav__toggle" aria-label="Otevřít menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-  <main class="hero" id="main">
-    <div class="container hero__inner">
+  <main id="main">
 
-      <div class="hero__intro reveal">
-        <h1 class="hero__brand-logo">
-          <img src="assets/img/logo-text.png" alt="Vitality Way" />
-        </h1>
-        <p class="hero__tagline">Celostní péče o pleť</p>
+  <!-- ---------- HERO ---------- -->
+  <section class="s-hero">
+    <div class="container s-hero__inner">
+      <div class="s-hero__text reveal">
+        <a href="vzdelavani.html" class="course-pill">
+          <span class="course-pill__tag">Kurz</span>
+          Seminář pro profesionální kosmetičky <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="eyebrow s-hero__eyebrow">Kosmetický salon · Praha 5</p>
+        <h1 class="s-hero__title">Péče o pleť i tělo<br /><em>v souvislostech</em></h1>
+        <p class="s-hero__lead">
+          V salonu Vitality Way se na pleť ani tělo nedívám izolovaně. Věřím, že
+          jejich stav je odrazem celkového vnitřního prostředí — proto při
+          ošetření hledám souvislosti, ne jen povrchové řešení.
+        </p>
+        <div class="s-hero__actions">
+          <a href="#kontakt" class="btn btn--filled">Objednat se <span class="arrow">→</span></a>
+          <a href="#sluzby" class="btn btn--ghost">Služby</a>
+        </div>
+      </div>
+      <div class="s-hero__visual reveal">
+        <!-- MÍSTO PRO FOTKU: nahraďte obrázkem salonu, např. assets/img/salon-hero.jpg -->
+        <div class="s-hero__photo photo-placeholder"></div>
+        <span class="s-hero__leaf" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- O MNĚ ---------- -->
+  <section class="section o-mne" id="o-mne">
+    <div class="container o-mne__grid">
+      <div class="o-mne__photo reveal">
+        <!-- MÍSTO PRO FOTKU: portrét Věry Formanové, např. assets/img/vera-formanova.jpg -->
+        <div class="photo-placeholder photo-placeholder--portrait"></div>
+      </div>
+      <div class="o-mne__text reveal">
+        <p class="eyebrow accent">O mně</p>
+        <h2>Věra Formanová</h2>
+        <p>
+          Jsem odbornou poradkyní společnosti JUST a Nahrin Česká republika
+          a zároveň provozuji kosmetický salon, kde nabízím kosmetickou péči,
+          manikúru a pedikúru, depilaci a individuální konzultace.
+        </p>
+        <p>
+          Kvalita prostředí a nabízených služeb je pro mě prioritou. Svým
+          klientům dopřávám pouze osvědčené a kvalitní produkty, které jsou
+          v souladu s přírodou a zdravým životním stylem. Díky neustálému
+          vzdělávání a dlouholetým zkušenostem vám mohu pomoci najít tu nejlepší
+          péči na míru.
+        </p>
+        <p class="o-mne__sign">Péče o tělo i duši s láskou k přírodě.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- SLUŽBY ---------- -->
+  <section class="section sluzby" id="sluzby">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow accent">Služby</p>
+        <h2>Co u mě zažijete</h2>
+        <p class="sluzby__intro">
+          Každá pleť je jedinečná a zaslouží si péči na míru. Nabízím širokou
+          škálu ošetření, která podpoří zdraví a krásu vaší pokožky.
+        </p>
       </div>
 
-      <nav class="crossroads reveal" aria-label="Rozcestník">
-        <a href="salon.html" class="cross-card cross-card--salon">
-          <span class="cross-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21c4-3 7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 3 8 7 11Z" opacity="0"/>
-              <path d="M12 20c-4-3-7-8-4-13 1.5 2 3 3 4 5 1-2 2.5-3 4-5 3 5 0 10-4 13Z"/>
-              <path d="M12 20v-9"/>
-            </svg>
-          </span>
-          <span class="cross-card__body">
-            <span class="cross-card__label">Salon</span>
-            <span class="cross-card__title">Kosmetický salon</span>
-            <span class="cross-card__desc">O mně a kontakt — osobní péče o vaši pleť.</span>
-          </span>
-          <span class="cross-card__go">
-            Vstoupit <span class="arrow">→</span>
-          </span>
-        </a>
+      <div class="services">
+        <article class="service reveal">
+          <span class="service__icon">✿</span>
+          <h3>Kosmetická péče na míru</h3>
+          <p>
+            Pleť vnímám jako součást celkového stavu těla. Při ošetření využívám
+            principy diagnostiky podle tradiční čínské medicíny a profesionální
+            kosmetiku Yellow Rose.
+          </p>
+        </article>
 
-        <a href="vzdelavani.html" class="cross-card cross-card--edu">
-          <span class="cross-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 7l9-4 9 4-9 4-9-4Z"/>
-              <path d="M21 7v6"/>
-              <path d="M7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5"/>
-            </svg>
-          </span>
-          <span class="cross-card__body">
-            <span class="cross-card__label">Vzdělávání</span>
-            <span class="cross-card__title">Kurz pro kosmetičky</span>
-            <span class="cross-card__desc">Seminář „Pleť v souvislostech" — prohlubte svou odbornost.</span>
-          </span>
-          <span class="cross-card__go">
-            Vstoupit <span class="arrow">→</span>
-          </span>
-        </a>
-      </nav>
+        <article class="service reveal">
+          <span class="service__icon">✦</span>
+          <h3>Manikúra</h3>
+          <p>
+            Vaše ruce jsou vaší vizitkou. Dopřát si můžete i SPA manikúru —
+            kosmetickou péči o ruce a dlaně.
+          </p>
+        </article>
 
+        <article class="service reveal">
+          <span class="service__icon">❊</span>
+          <h3>Přístrojová pedikúra</h3>
+          <p>
+            Nejen estetika, ale i péče o zdraví chodidel. Zaměřuji se také na
+            zarůstající nehty formou rovnátek a na prevenci otlaků a kuřích ok.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__icon">❋</span>
+          <h3>Depilace cukrovou pastou</h3>
+          <p>
+            Šetrná a přirozená metoda vhodná i pro tu nejcitlivější pokožku —
+            hladká pokožka bez podráždění a bez zbytečné chemie.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__icon">☾</span>
+          <h3>Konzultace</h3>
+          <p>
+            Pomohu vám najít cestu k přirozené péči o tělo i mysl a ukážu vám,
+            jak naslouchat potřebám vašeho organismu.
+          </p>
+        </article>
+
+        <article class="service reveal">
+          <span class="service__icon">❦</span>
+          <h3>Poradna JUST</h3>
+          <p>
+            Jako odborná poradkyně JUST a Nahrin vám pomohu vybrat přírodní
+            produkty se švýcarskou kvalitou, které podpoří vaši pohodu i krásu.
+          </p>
+        </article>
+      </div>
+
+      <p class="sluzby__products reveal">
+        Pracuji s profesionální kosmetikou <strong>Yellow Rose</strong>,
+        depilační kosmetikou <strong>ALEXANDRIA Professional</strong>, doplňky
+        stravy <strong>Nahrin</strong> a bylinnou péčí <strong>JUST</strong>.
+      </p>
     </div>
+  </section>
+
+  <!-- ---------- KURZ PRO KOSMETIČKY ---------- -->
+  <section class="section kurz" id="kurz" aria-labelledby="kurz-title">
+    <div class="container">
+      <div class="kurz__card reveal">
+        <div class="kurz__text">
+          <p class="eyebrow kurz__eyebrow">Seminář pro profesionální kosmetičky</p>
+          <h2 id="kurz-title">Pleť v souvislostech</h2>
+          <p class="kurz__lead">
+            Propojení kosmetické praxe s principy tradiční čínské medicíny
+            a celostním přístupem.
+          </p>
+          <a href="vzdelavani.html" class="btn btn--light">Více o semináři <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="kurz__badge" aria-hidden="true">Prohlubte svou odbornost a odlište svůj přístup</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- GALERIE ---------- -->
+  <section class="section galerie" id="galerie">
+    <div class="container">
+      <div class="section__head reveal">
+        <p class="eyebrow accent">Galerie</p>
+        <h2>Nahlédněte do salonu</h2>
+        <p>Fotky salonu a atmosféry doplním brzy.</p>
+      </div>
+      <!-- MÍSTO PRO FOTKY: nahraďte jednotlivé bloky obrázky (assets/img/galerie-1.jpg …) -->
+      <div class="gallery-grid reveal">
+        <div class="photo-placeholder gallery-grid__item"></div>
+        <div class="photo-placeholder gallery-grid__item"></div>
+        <div class="photo-placeholder gallery-grid__item"></div>
+        <div class="photo-placeholder gallery-grid__item"></div>
+        <div class="photo-placeholder gallery-grid__item"></div>
+        <div class="photo-placeholder gallery-grid__item"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- KONTAKT ---------- -->
+  <section class="section kontakt" id="kontakt">
+    <div class="container kontakt__card reveal">
+      <div class="kontakt__info">
+        <p class="eyebrow accent">Kontakt</p>
+        <h2>Objednejte se</h2>
+        <p class="kontakt__lead">Rezervace a konzultace ráda vyřídím e-mailem. Přijďte se nechat hýčkat a načerpat novou energii.</p>
+        <address class="kontakt__addr">
+          <ul class="kontakt__list">
+            <li>
+              <span class="kontakt__ico" aria-hidden="true">✉</span>
+              <a href="mailto:vformanova@centrum.cz">vformanova@centrum.cz</a>
+            </li>
+            <li>
+              <span class="kontakt__ico" aria-hidden="true">⌖</span>
+              <span>Hvězdářská 512/4, 159 00 Praha 5<br /><small>Parkování přímo u salonu</small></span>
+            </li>
+          </ul>
+          <a class="kontakt__maplink-inline" href="https://mapy.cz/?q=Hvězdářská%20512/4%20Praha%205" target="_blank" rel="noopener noreferrer">Zobrazit na mapě →</a>
+        </address>
+      </div>
+
+      <div class="kontakt__hours">
+        <h3>Otevírací doba</h3>
+        <ul class="hours-list">
+          <li><span>Pondělí</span><span>13:00 – 19:00</span></li>
+          <li><span>Úterý</span><span>9:00 – 20:00</span></li>
+          <li><span>Středa</span><span>11:00 – 20:00</span></li>
+          <li class="is-closed"><span>Čtvrtek</span><span>Zavřeno</span></li>
+          <li><span>Pátek</span><span>9:00 – 15:00</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   </main>
 
-  <footer class="home-footer reveal">
-    <div class="container home-footer__inner">
-      <p class="home-footer__name">Věra Formanová · Vitality Way</p>
-      <address class="home-footer__contacts">
-        <a href="mailto:vformanova@centrum.cz"><span aria-hidden="true">✉</span> vformanova@centrum.cz</a>
-        <a href="tel:+420603268256"><span aria-hidden="true">✆</span> 603 268 256</a>
-      </address>
-      <p class="home-footer__copy">© <span id="year"></span> Vitality Way · Celostní péče o pleť</p>
+  <footer class="site-footer salon-footer">
+    <div class="container">
+      <img src="assets/img/logo.png" alt="" class="salon-footer__logo" />
+      <p>© <span id="year"></span> Vitality Way · Kosmetický salon · Věra Formanová</p>
+      <p><a href="vzdelavani.html">Kurz pro kosmetičky — Pleť v souvislostech</a></p>
     </div>
   </footer>
 

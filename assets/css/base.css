@@ -266,6 +266,7 @@ h1, h2, h3 {
     padding-block: 1rem 1.5rem;
   }
   .nav__links a {
+    display: block;
     width: 100%;
     padding-block: 0.85rem;
     font-size: 1rem;
