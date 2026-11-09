@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="assets/css/base.css?v=8" />
-  <link rel="stylesheet" href="assets/css/salon.css?v=8" />
+  <link rel="stylesheet" href="assets/css/salon.css?v=9" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="salon">
@@ -61,8 +61,12 @@
         </div>
       </div>
       <div class="s-hero__visual reveal">
-        <!-- MÍSTO PRO FOTKU: nahraďte obrázkem salonu, např. assets/img/salon-hero.jpg -->
-        <div class="s-hero__photo photo-placeholder"></div>
+        <img
+          src="assets/img/osetreni.jpg"
+          alt="Věra Formanová při kosmetickém ošetření klientky v salonu Vitality Way"
+          class="s-hero__photo"
+          width="1100" height="1650"
+          fetchpriority="high" decoding="async" />
         <span class="s-hero__leaf" aria-hidden="true"></span>
       </div>
     </div>
@@ -72,8 +76,12 @@
   <section class="section o-mne" id="o-mne">
     <div class="container o-mne__grid">
       <div class="o-mne__photo reveal">
-        <!-- MÍSTO PRO FOTKU: portrét Věry Formanové, např. assets/img/vera-formanova.jpg -->
-        <div class="photo-placeholder photo-placeholder--portrait"></div>
+        <img
+          src="assets/img/vera-formanova.jpg"
+          alt="Věra Formanová, kosmetička a majitelka salonu Vitality Way"
+          class="o-mne__img"
+          width="1100" height="1650"
+          loading="lazy" decoding="async" />
       </div>
       <div class="o-mne__text reveal">
         <p class="eyebrow accent">O mně</p>

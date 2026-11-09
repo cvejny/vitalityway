@@ -116,7 +116,15 @@
   gap: 1rem;
 }
 .s-hero__visual { position: relative; }
-.s-hero__photo { aspect-ratio: 4 / 5; border-radius: 26px; }
+.s-hero__photo {
+  width: 100%;
+  height: auto;              /* ať rozhoduje aspect-ratio, ne atribut height */
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;   /* držet obličej v záběru */
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
+}
 .s-hero__leaf {
   position: absolute;
   inset: auto -22px -22px auto;
@@ -149,6 +157,17 @@
 }
 .photo-placeholder svg { width: 44px; height: 44px; opacity: 0.7; }
 .photo-placeholder--portrait { aspect-ratio: 4 / 5; }
+
+/* fotka v sekci O mně */
+.o-mne__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
 
 /* ---------- O MNĚ ---------- */
 .o-mne__grid {
