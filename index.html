@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/base.css?v=8" />
-  <link rel="stylesheet" href="assets/css/salon.css?v=9" />
+  <link rel="stylesheet" href="assets/css/base.css?v=11" />
+  <link rel="stylesheet" href="assets/css/salon.css?v=10" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="salon">
@@ -29,7 +29,7 @@
           <li><a href="#sluzby">Služby</a></li>
           <li><a href="#galerie">Galerie</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
-          <li><a href="vzdelavani.html" class="nav__cta">Kurz pro kosmetičky</a></li>
+          <li><a href="vzdelavani.html" class="nav__cta">Semináře a workshopy</a></li>
         </ul>
         <button class="nav__toggle" aria-label="Otevřít menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -44,10 +44,6 @@
   <section class="s-hero">
     <div class="container s-hero__inner">
       <div class="s-hero__text reveal">
-        <a href="vzdelavani.html" class="course-pill">
-          <span class="course-pill__tag">Kurz</span>
-          Seminář pro profesionální kosmetičky <span class="arrow" aria-hidden="true">→</span>
-        </a>
         <p class="eyebrow s-hero__eyebrow">Kosmetický salon · Praha 5</p>
         <h1 class="s-hero__title">Péče o pleť i tělo<br /><em>v souvislostech</em></h1>
         <p class="s-hero__lead">
@@ -180,20 +176,22 @@
     </div>
   </section>
 
-  <!-- ---------- KURZ PRO KOSMETIČKY ---------- -->
-  <section class="section kurz" id="kurz" aria-labelledby="kurz-title">
+  <!-- ---------- SEMINÁŘE A WORKSHOPY ---------- -->
+  <section class="section kurz" id="seminare" aria-labelledby="seminare-title">
     <div class="container">
       <div class="kurz__card reveal">
-        <div class="kurz__text">
-          <p class="eyebrow kurz__eyebrow">Seminář pro profesionální kosmetičky</p>
-          <h2 id="kurz-title">Pleť v souvislostech</h2>
-          <p class="kurz__lead">
-            Propojení kosmetické praxe s principy tradiční čínské medicíny
-            a celostním přístupem.
-          </p>
-          <a href="vzdelavani.html" class="btn btn--light">Více o semináři <span class="arrow" aria-hidden="true">→</span></a>
+        <h2 id="seminare-title">Semináře a workshopy</h2>
+        <div class="kurz__cats">
+          <a href="vzdelavani.html#verejnost" class="kurz__cat">
+            <span class="kurz__cat-label">Pro veřejnost</span>
+            <span class="kurz__cat-text">Praktické workshopy, při kterých lépe poznáte svou pleť a naučíte se o ni pečovat doma.</span>
+          </a>
+          <a href="vzdelavani.html#profesionalove" class="kurz__cat">
+            <span class="kurz__cat-label">Pro profesionály</span>
+            <span class="kurz__cat-text">Odborné semináře pro kosmetičky, které chtějí prohloubit své znalosti a rozšířit pohled na péči o pleť.</span>
+          </a>
         </div>
-        <p class="kurz__badge" aria-hidden="true">Prohlubte svou odbornost a odlište svůj přístup</p>
+        <a href="vzdelavani.html" class="btn btn--light">Zobrazit semináře <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -259,10 +257,10 @@
     <div class="container">
       <img src="assets/img/logo.png" alt="" class="salon-footer__logo" />
       <p>© <span id="year"></span> Vitality Way · Kosmetický salon · Věra Formanová</p>
-      <p><a href="vzdelavani.html">Kurz pro kosmetičky — Pleť v souvislostech</a></p>
+      <p><a href="vzdelavani.html">Semináře a workshopy</a></p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

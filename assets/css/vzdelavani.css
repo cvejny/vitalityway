@@ -24,6 +24,26 @@
 .edu .nav__links a:hover { color: var(--c-rose); }
 .edu .nav__toggle { color: var(--c-wine); }
 
+/* zvýrazněný odkaz na salon v menu (zelená barva salonu) */
+.edu .nav__links a.nav__cta {
+  color: #fff;
+  background: #4f7d4a;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.3s var(--ease);
+}
+.edu .nav__links a.nav__cta::after { display: none; }
+.edu .nav__links a.nav__cta:hover { background: #34592f; color: #fff; }
+/* detail semináře má v menu nejvíc položek — na užších desktopech jen logo bez nápisu */
+@media (min-width: 821px) and (max-width: 960px) {
+  .edu--detail .nav__brand span { display: none; }
+}
+@media (max-width: 820px) {
+  .edu .nav__links a.nav__cta { display: inline-block; width: auto; margin-top: 0.5rem; padding: 0.7rem 1.3rem; }
+}
+
 /* buttons */
 .btn--wine {
   background: var(--c-wine);
@@ -408,7 +428,7 @@ a.rez-line:hover .rez-line__ico { background: var(--c-rose); }
 }
 .field { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
-.order label {
+.order__form label {
   font-weight: 700;
   color: var(--c-wine);
   font-size: 0.95rem;
@@ -416,9 +436,9 @@ a.rez-line:hover .rez-line__ico { background: var(--c-rose); }
 }
 .req { color: var(--c-rose); }
 
-.order input,
-.order select,
-.order textarea {
+.order__form input,
+.order__form select,
+.order__form textarea {
   font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--c-text);
@@ -429,20 +449,20 @@ a.rez-line:hover .rez-line__ico { background: var(--c-rose); }
   width: 100%;
   transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.order input::placeholder,
-.order textarea::placeholder { color: #b9a99a; }
-.order input:focus,
-.order select:focus,
-.order textarea:focus {
+.order__form input::placeholder,
+.order__form textarea::placeholder { color: #b9a99a; }
+.order__form input:focus,
+.order__form select:focus,
+.order__form textarea:focus {
   outline: none;
   border-color: var(--c-rose);
   box-shadow: 0 0 0 3px rgba(157, 92, 104, 0.16);
 }
-.order input:invalid:not(:placeholder-shown),
-.order select.is-error,
-.order input.is-error,
-.order textarea.is-error { border-color: #c0576a; }
-.order textarea { min-height: 130px; resize: vertical; }
+/* chyba až poté, co pole uživatel opustí / zkusí odeslat */
+.order__form input:user-invalid,
+.order__form select:user-invalid,
+.order__form textarea:user-invalid { border-color: #c0576a; }
+.order__form textarea { min-height: 130px; resize: vertical; }
 
 .select-wrap { position: relative; }
 .select-wrap select {
@@ -493,11 +513,164 @@ a.rez-line:hover .rez-line__ico { background: var(--c-rose); }
   gap: 1rem;
   margin-top: 0.4rem;
 }
-.order__note {
-  color: var(--c-rose-dark);
-  font-size: 0.95rem;
-  font-weight: 500;
+
+/* ============================================================
+   VÝPIS SEMINÁŘŮ (vzdelavani.html)
+   ============================================================ */
+.btn--light { background: #fff; color: var(--c-wine); }
+.btn--light:hover { background: var(--c-cream); }
+
+/* nevyplněný údaj („upřesníme") */
+.tbd { color: var(--c-muted); font-style: italic; font-weight: 400; }
+
+/* úvod */
+.sem-hero {
+  background:
+    radial-gradient(120% 100% at 100% 0, var(--c-cream-2), transparent 55%),
+    var(--c-cream);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
 }
+.sem-hero__title {
+  color: var(--c-burgundy);
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.sem-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  max-width: 860px;
+  margin: clamp(1.8rem, 4vw, 2.6rem) auto 0;
+  text-align: left;
+}
+.sem-cat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(1.4rem, 3vw, 1.9rem) clamp(1.4rem, 3vw, 1.9rem) clamp(1.4rem, 3vw, 1.9rem) clamp(1.6rem, 3vw, 2.1rem);
+  border-radius: var(--radius);
+  background: #fbf5ed;
+  border: 1.5px solid var(--c-cream-3);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.sem-cat::before {               /* barevný proužek kategorie */
+  content: '';
+  position: absolute;
+  left: 0; top: 18%; bottom: 18%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cat-color);
+}
+.sem-cat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--c-rose-soft); }
+.sem-cat--public { --cat-color: var(--c-rose); }
+.sem-cat--pro { --cat-color: var(--c-wine); }
+.sem-cat__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cat-color);
+}
+.sem-cat__text { color: var(--c-text); line-height: 1.6; padding-right: 1.5rem; }
+.sem-cat__go {
+  position: absolute;
+  right: 1.2rem; bottom: 1.1rem;
+  color: var(--cat-color);
+  font-weight: 700;
+  transition: transform 0.35s var(--ease);
+}
+.sem-cat:hover .sem-cat__go { transform: translateY(3px); }
+
+/* kategorie */
+.sem-group--public { background: var(--c-cream-2); --cat-color: var(--c-rose); }
+.sem-group--pro { background: var(--c-cream); --cat-color: var(--c-wine); }
+.sem-group .section__head h2 { color: var(--c-wine); font-size: clamp(1.8rem, 3.8vw, 2.6rem); margin-top: 0.4rem; }
+.sem-group__eyebrow { color: var(--cat-color); }
+.sem-group__intro { color: var(--c-muted); margin-top: 0.8rem; line-height: 1.7; }
+
+/* karty seminářů */
+.seminars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+}
+.sem-group--pro .seminars { max-width: 760px; margin-inline: auto; grid-template-columns: 1fr; }
+.seminar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1.5px solid var(--c-cream-3);
+  border-top: 4px solid var(--cat-color);
+  box-shadow: var(--shadow-sm);
+}
+.seminar__title { color: var(--c-wine); font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.3; }
+.seminar__desc { color: var(--c-text); line-height: 1.65; }
+.seminar__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--c-cream-3);
+}
+.seminar__meta dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cat-color);
+  margin-bottom: 0.2rem;
+}
+.seminar__meta dd { color: var(--c-wine); font-weight: 600; font-size: 0.95rem; }
+.seminar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; }
+.seminar__actions .btn { padding: 0.8em 1.5em; font-size: 0.85rem; }
+.seminar__more {
+  color: var(--c-wine);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--c-rose-soft);
+}
+.seminar__more:hover { text-decoration-color: var(--c-wine); }
+
+/* výzva k rezervaci na detailu semináře */
+.rez-cta {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.2rem, 5vw, 3.2rem) clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--c-wine), var(--c-burgundy));
+  color: #ecd3c6;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.rez-cta h2 {
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  margin: 0.8rem 0 1.2rem;
+}
+.rez-cta__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.6rem;
+  margin-bottom: 1.6rem;
+}
+.rez-cta__contacts a { color: #f6e7db; font-weight: 500; }
+.rez-cta__contacts a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.rez-cta__script { margin-top: 1.4rem; color: #f0c3cd; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.rez-cta__script .heart { color: #f0c3cd; }
+.rez-cta .heart-rule--light { color: rgba(255, 255, 255, 0.45); }
 
 /* ---------- FOOTER ---------- */
 .edu-footer { background: var(--c-burgundy); color: rgba(247, 237, 224, 0.8); }
@@ -514,6 +687,12 @@ a.rez-line:hover .rez-line__ico { background: var(--c-rose); }
 @media (max-width: 780px) {
   .rez-box { grid-template-columns: 1fr; max-width: 560px; }
   .rez-box__script { margin-top: 0.6rem; }
+}
+@media (max-width: 680px) {
+  .sem-cats { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .seminar__meta { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
   .jedna__card { flex-direction: column; text-align: center; }
