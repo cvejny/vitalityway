@@ -1,0 +1,374 @@
+/* =============================================================
+   Vitality Way — semináře a workshopy
+   vzdelavani.html (výpis + rezervace) a plet-v-souvislostech.html (detail)
+   Základ, téma .theme-wine a sdílené komponenty jsou v site.css.
+
+   Rytmus výpisu:  úvod / veřejnost 120·96 / profesionálové 96·160 / rezervace 120·160
+   Rytmus detailu: úvod / jedna z vás 120·72 / celostní 96·120 /
+                   program 72·120 / informace 96·72 / rezervace 160·120
+   ============================================================= */
+
+/* ================= VÝPIS SEMINÁŘŮ ================= */
+
+/* ---------- Úvod ---------- */
+.s-head { padding-top: calc(var(--header-h) + clamp(1.5rem, 5vw, 4.5rem)); }
+@media (min-width: 1024px) {
+  .s-head__title { grid-column: 2 / 11; }
+  .s-head .blocks { grid-column: 2 / 13; }
+}
+
+/* ---------- Skupiny a rozpis ---------- */
+.group { padding-block: var(--s-120) var(--s-96); }
+.group--pro { padding-block: var(--s-96) var(--s-160); }
+
+.schedule { margin-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-strong); }
+.schedule__head { display: none; }
+.event {
+  padding: 1.5rem 0.25rem 1.6rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition: background-color var(--t-hover), transform var(--t-hover);
+}
+.event h3 { font-size: 1.5rem; }
+.event__desc { margin-top: 0.35rem; color: var(--ink-soft); }
+.event__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.5rem;
+  margin-top: 0.9rem;
+  font-size: var(--t-small);
+}
+.event__meta div { display: flex; gap: 0.4rem; }
+.event__meta dt { color: var(--ink-soft); }
+.event__meta dt::after { content: ':'; }
+.event__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+.invert .schedule,
+.invert .event { border-color: rgba(244, 234, 220, 0.22); }
+.invert .event__desc,
+.invert .event__meta dt { color: var(--on-moss-soft); }
+
+@media (min-width: 900px) {
+  .schedule__head,
+  .event {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 8.5rem) 10rem;
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+  .schedule__head {
+    padding: 0.9rem 1rem 0.7rem;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: var(--t-eyebrow);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .invert .schedule__head { color: var(--on-moss-soft); border-color: rgba(244, 234, 220, 0.22); }
+  .event { padding: 1.6rem 1rem; }
+  .event__meta {
+    grid-column: 2 / 5;
+    display: grid;
+    grid-template-columns: repeat(3, 8.5rem);
+    column-gap: var(--gutter);
+    margin-top: 0;
+    font-size: inherit;
+  }
+  /* popisky nese hlavička rozpisu */
+  .event__meta dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .event__actions { flex-direction: column; gap: 0.2rem; margin-top: 0; }
+}
+@media (hover: hover) {
+  .event:hover { background-color: var(--wash); transform: translateX(6px); }
+  .invert .event:hover { background-color: rgba(244, 234, 220, 0.06); }
+}
+
+/* ---------- Rezervace ---------- */
+.booking { padding-block: var(--s-120) var(--s-160); }
+.booking__intro .eyebrow { margin-bottom: 1.25rem; }
+.booking__mail { margin-top: 2rem; font-size: clamp(1.75rem, 3.6vw, 2.75rem); }
+.booking__phone { margin-top: 0.75rem; font-size: 1.25rem; }
+.booking__note { margin-top: 2rem; }
+.booking__form { margin-top: 3.5rem; }
+.booking__form h3 {
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+@media (min-width: 1024px) {
+  .booking__intro { grid-column: 2 / 6; }
+  .booking__form { grid-column: 7 / 13; margin-top: 0; }
+}
+
+/* formulář jako papírová přihláška: pole jsou linky */
+.order {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem 2rem;
+}
+@media (min-width: 640px) {
+  .order { grid-template-columns: 1fr 1fr; }
+}
+.field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.field--full { grid-column: 1 / -1; }
+.order label:not(.consent) {
+  font-size: var(--t-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.req { color: var(--clay-ink); }
+.order input:not([type='checkbox']),
+.order select,
+.order textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 0.45rem 0 0.55rem;
+  transition: border-color var(--t-hover);
+}
+.order textarea {
+  min-height: 7.5rem;
+  margin-top: 0.25rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  resize: vertical;
+}
+.order input:not([type='checkbox']):focus,
+.order select:focus,
+.order textarea:focus { border-color: var(--moss); }
+/* chyba až poté, co pole uživatel opustí / zkusí odeslat */
+.order input:user-invalid,
+.order select:user-invalid,
+.order textarea:user-invalid { border-color: #a3362a; }
+
+.select-wrap { position: relative; }
+.select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 2rem; cursor: pointer; }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1px solid var(--moss);
+  border-bottom: 1px solid var(--moss);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.consent { display: flex; align-items: flex-start; gap: 0.8rem; cursor: pointer; }
+.consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25rem;
+  accent-color: var(--moss);
+  cursor: pointer;
+}
+.consent__text { font-size: var(--t-small); line-height: 1.6; color: var(--ink-soft); }
+.consent__text strong { font-weight: 500; color: var(--ink); }
+.order__actions { margin-top: 0.5rem; }
+
+/* ================= DETAIL SEMINÁŘE ================= */
+
+/* ---------- Úvod: obří „Pleť" a razítko z letáku ---------- */
+.d-hero {
+  overflow-x: clip;
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 5vw, 4rem));
+}
+.d-hero__grid { row-gap: 2.5rem; align-items: end; }
+.d-hero__text .eyebrow { margin-bottom: 1.25rem; }
+.d-hero__title {
+  font-size: clamp(5.5rem, 20vw, 15rem);
+  font-variation-settings: 'SOFT' 100;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+.d-hero__title span {
+  display: block;
+  margin-top: 0.16em;
+  font-size: 0.3em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--moss-mid);
+}
+.d-hero__lead { max-width: 34rem; margin-top: 2rem; font-size: 1.1875rem; line-height: 1.55; }
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  aspect-ratio: 1;
+  max-width: none;
+  padding: 1.5rem;
+  border: 1px solid var(--moss);
+  border-radius: 50%;
+  outline: 1px solid var(--moss);
+  outline-offset: -7px;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;            /* razítko — vycentrované záměrně */
+  color: var(--moss);
+  transform: rotate(-6deg);
+}
+@media (min-width: 1024px) {
+  .d-hero__text { grid-column: 2 / 10; }
+  .seal {
+    grid-column: 10 / 13;
+    justify-self: end;
+    width: 12rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+.d-day {
+  max-width: none;
+  margin-top: var(--s-72);
+  padding-block: 0.9rem 1rem;
+  border-block: 1px solid var(--line-strong);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--moss);
+}
+@media (min-width: 1024px) {
+  .d-day { padding-left: calc((100% - 11 * var(--gutter)) / 12 + var(--gutter)); }
+}
+
+/* ---------- Jsem jedna z vás ---------- */
+.me { overflow-x: clip; padding-block: var(--s-120) var(--s-72); }
+.me .grid { row-gap: 2.5rem; align-items: center; }
+.me__hello {
+  max-width: none;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--moss);
+}
+.me__body { max-width: 32ch; margin-top: 1.25rem; font-size: 1.3rem; line-height: 1.5; }
+.me__body strong { font-weight: 600; }
+.me__name { margin-top: 1.5rem; }
+.me__photo {
+  width: 82%;
+  margin-left: auto;
+  margin-right: calc(-1 * var(--gutter));
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 2px 0 0 2px;
+}
+@media (min-width: 1024px) {
+  .me__text { grid-column: 2 / 7; }
+  .me__photo {
+    grid-column: 8 / 13;
+    width: 86%;
+    max-height: 86vh;
+    margin-right: calc(-1 * var(--bleed));
+  }
+}
+
+/* ---------- Celostní péče (diagram z letáku) ---------- */
+.holistic { padding-block: var(--s-96) var(--s-120); border-top: 1px solid var(--line); }
+.holistic .grid { row-gap: 3rem; align-items: center; }
+.holistic h2 .eq { font-style: normal; color: var(--clay-ink); }
+.venn {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+/* kruhy — jen obrysy (jako na letáku) */
+.venn__circle {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--moss-mid);
+}
+.venn__circle--1 { top: 0;    left: 21%; }   /* nahoře */
+.venn__circle--2 { top: 21%;  right: 0;  }   /* vpravo */
+.venn__circle--3 { bottom: 0; left: 21%; }   /* dole */
+.venn__circle--4 { top: 21%;  left: 0;   }   /* vlevo */
+/* popisky na podkladu v barvě papíru, aby je nepřekrývaly čáry */
+.venn__label {
+  position: absolute;
+  z-index: 2;
+  padding: 0.15em 0.5em;
+  background: var(--paper);
+  font-size: clamp(0.72rem, 1.7vw, 0.85rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+}
+.venn__label--1 { top: 15%;    left: 50%; transform: translate(-50%, -50%); }
+.venn__label--2 { top: 50%;    right: 5%; transform: translateY(-50%); }
+.venn__label--3 { bottom: 15%; left: 50%; transform: translate(-50%, 50%); }
+.venn__label--4 { top: 50%;    left: 5%;  transform: translateY(-50%); }
+@media (min-width: 1024px) {
+  .holistic__head { grid-column: 2 / 6; }
+  .venn { grid-column: 7 / 12; }
+}
+
+/* ---------- Program (stejné řádky jako služby salonu) ---------- */
+.program { padding-block: var(--s-72) var(--s-120); border-top: 1px solid var(--line); }
+
+/* ---------- Praktické informace ---------- */
+.facts { padding-block: var(--s-96) var(--s-72); border-top: 1px solid var(--line); }
+.facts .grid { row-gap: 2rem; align-items: start; }
+@media (min-width: 1024px) {
+  .facts__head { grid-column: 2 / 7; }
+  .facts__table { grid-column: 8 / 13; }
+}
+
+/* ---------- Rezervace (invertovaná) ---------- */
+.d-cta { padding-block: var(--s-160) var(--s-120); }
+.d-cta .big-mail { margin-top: 2rem; }
+.d-cta__phone { margin-top: 0.75rem; font-size: 1.25rem; }
+.d-cta__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .d-cta__title { grid-column: 2 / 10; }
+  .d-cta__contacts { grid-column: 2 / 8; }
+  .d-cta__action {
+    grid-column: 8 / 13;
+    align-self: end;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 0;
+  }
+}

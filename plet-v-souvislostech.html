@@ -3,222 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5a2634" />
+  <meta name="theme-color" content="#f4eadc" />
   <title>Pleť v souvislostech — seminář pro kosmetičky | Vitality Way</title>
   <meta name="description" content="Seminář pro profesionální kosmetičky: Pleť v souvislostech. Propojení kosmetické praxe s principy tradiční čínské medicíny a celostním přístupem." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Vitality Way" />
+  <meta property="og:title" content="Pleť v souvislostech — seminář pro kosmetičky" />
+  <meta property="og:description" content="Propojení kosmetické praxe s principy tradiční čínské medicíny a celostním přístupem." />
+  <meta property="og:image" content="https://vitalityway.vercel.app/assets/img/vera-formanova.jpg" />
+  <meta property="og:image:alt" content="Věra Formanová, lektorka semináře" />
+
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/base.css?v=11" />
-  <link rel="stylesheet" href="assets/css/vzdelavani.css?v=12" />
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..600;1,400..500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" />
+  <link rel="stylesheet" href="assets/css/site.css?v=2" />
+  <link rel="stylesheet" href="assets/css/seminare.css?v=1" />
 </head>
-<body class="edu edu--detail">
+<body class="theme-wine">
   <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
   <header class="site-header">
-    <div class="container">
-      <nav class="nav" aria-label="Hlavní navigace">
-        <a href="index.html" class="nav__brand">
-          <img src="assets/img/logo.png" alt="" />
-          <span>Vitality Way</span>
-        </a>
-        <ul class="nav__links">
-          <li><a href="#o-kurzu">O semináři</a></li>
-          <li><a href="#program">Program</a></li>
-          <li><a href="#info">Informace</a></li>
-          <li><a href="vzdelavani.html?seminar=plet-v-souvislostech#rezervace">Rezervace</a></li>
-          <li><a href="vzdelavani.html">Všechny semináře</a></li>
-          <li><a href="index.html" class="nav__cta">Kosmetický salon</a></li>
-        </ul>
-        <button class="nav__toggle" aria-label="Otevřít menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+    <div class="wrap site-header__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="" width="38" height="38" />
+        <span>Vitality Way</span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menu <span class="menu-toggle__bars" aria-hidden="true"></span>
         </button>
+        <ul class="menu" id="menu">
+          <li><a href="#o-kurzu" class="u-hover">O&nbsp;semináři</a></li>
+          <li><a href="#program" class="u-hover">Program</a></li>
+          <li><a href="#info" class="u-hover">Informace</a></li>
+          <li><a href="vzdelavani.html?seminar=plet-v-souvislostech#rezervace" class="u-hover">Rezervace</a></li>
+          <li><a href="vzdelavani.html" class="u-hover">Všechny semináře</a></li>
+          <li><a href="index.html" class="menu__cross">Kosmetický salon</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
 
-  <!-- ---------- HERO ---------- -->
-  <section class="e-hero">
-    <div class="container e-hero__inner">
-      <div class="e-hero__text reveal">
-        <p class="eyebrow e-eyebrow">Seminář pro profesionální kosmetičky</p>
-        <h1 class="e-hero__title">
-          <span class="e-hero__display">Pleť</span>
-          <span class="e-hero__display2">v souvislostech</span>
-        </h1>
-        <p class="e-hero__lead">
-          Propojení kosmetické praxe s principy tradiční čínské medicíny
-          a celostním přístupem.
-        </p>
+    <!-- ===== ÚVOD — „Pleť" je záměrně předimenzovaný prvek stránky ===== -->
+    <section class="d-hero" aria-labelledby="d-title">
+      <div class="wrap grid d-hero__grid">
+        <div class="d-hero__text">
+          <p class="eyebrow">Seminář pro profesionální kosmetičky</p>
+          <h1 id="d-title" class="d-hero__title">Pleť <span><em>v&nbsp;souvislostech</em></span></h1>
+          <p class="d-hero__lead">
+            Propojení kosmetické praxe s&nbsp;principy tradiční čínské medicíny
+            a&nbsp;celostním přístupem.
+          </p>
+        </div>
+        <!-- kolečko z letáku jako razítko -->
+        <p class="seal"><span>Prohlubte svou odbornost a&nbsp;odlište svůj přístup</span></p>
       </div>
-
-      <aside class="e-hero__badge reveal" aria-hidden="true">
-        <span class="badge-circle">
-          <span class="badge-heart">♥</span>
-          <span class="badge-text">Prohlubte<br />svou odbornost<br />a odlište svůj<br />přístup</span>
-        </span>
-      </aside>
-    </div>
-    <p class="e-hero__ribbon">♥ &nbsp; Den plný inspirace, praktických znalostí a nových souvislostí &nbsp; ♥</p>
-  </section>
-
-  <!-- ---------- JSEM JEDNA Z VÁS ---------- -->
-  <section class="section jedna" id="o-kurzu">
-    <div class="container jedna__card reveal">
-      <div class="jedna__avatar" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="9" r="4.2"/><path d="M4.5 21c0-4.2 3.4-6.4 7.5-6.4s7.5 2.2 7.5 6.4"/>
-        </svg>
+      <div class="wrap">
+        <p class="d-day">Den plný inspirace, praktických znalostí a&nbsp;nových souvislostí</p>
       </div>
-      <div class="jedna__body">
-        <p class="script jedna__script">Jsem jedna z vás. <span class="heart">♥</span></p>
-        <p class="jedna__text">
-          Kosmetička, která roky pracuje s klientkami a vidí, jak
-          <strong>velký rozdíl</strong> přináší pochopení souvislostí.
-        </p>
+    </section>
+
+    <!-- ===== JSEM JEDNA Z VÁS ===== -->
+    <section class="me" id="o-kurzu" aria-label="O semináři">
+      <div class="wrap grid">
+        <div class="me__text">
+          <p class="me__hello">Jsem jedna z&nbsp;vás.</p>
+          <p class="me__body">
+            Kosmetička, která roky pracuje s&nbsp;klientkami a&nbsp;vidí, jak
+            <strong>velký rozdíl</strong> přináší pochopení souvislostí.
+          </p>
+          <p class="eyebrow me__name">Věra Formanová</p>
+        </div>
+        <img
+          class="photo me__photo"
+          src="assets/img/vera-formanova.jpg"
+          alt="Věra Formanová, lektorka semináře"
+          width="1100" height="1650"
+          loading="lazy" decoding="async" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ---------- CELOSTNÍ PÉČE ---------- -->
-  <section class="section celostni" id="celostni">
-    <div class="container">
-      <div class="section__head reveal">
-        <span class="heart-rule"><i></i><span>♥</span><i></i></span>
-        <h2>Celostní péče <em>=</em> zdravá pleť</h2>
+    <!-- ===== CELOSTNÍ PÉČE (diagram z letáku) ===== -->
+    <section class="holistic" id="celostni" aria-labelledby="celostni-title">
+      <div class="wrap grid">
+        <div class="holistic__head">
+          <h2 id="celostni-title" class="js-reveal">Celostní péče <span class="eq">=</span> <em>zdravá pleť</em></h2>
+        </div>
+        <div class="venn" role="img" aria-label="Čtyři prolínající se oblasti: Pleť, Mysl, Tělo, Životní styl">
+          <span class="venn__circle venn__circle--1" aria-hidden="true"></span>
+          <span class="venn__circle venn__circle--2" aria-hidden="true"></span>
+          <span class="venn__circle venn__circle--3" aria-hidden="true"></span>
+          <span class="venn__circle venn__circle--4" aria-hidden="true"></span>
+          <span class="venn__label venn__label--1">Pleť</span>
+          <span class="venn__label venn__label--2">Mysl</span>
+          <span class="venn__label venn__label--3">Tělo</span>
+          <span class="venn__label venn__label--4">Životní<br />styl</span>
+        </div>
       </div>
+    </section>
 
-      <div class="venn reveal" role="img" aria-label="Čtyři prolínající se oblasti: Pleť, Mysl, Tělo, Životní styl">
-        <span class="venn__circle venn__circle--1" aria-hidden="true"></span>
-        <span class="venn__circle venn__circle--2" aria-hidden="true"></span>
-        <span class="venn__circle venn__circle--3" aria-hidden="true"></span>
-        <span class="venn__circle venn__circle--4" aria-hidden="true"></span>
-        <span class="venn__label venn__label--1">Pleť</span>
-        <span class="venn__label venn__label--2">Mysl</span>
-        <span class="venn__label venn__label--3">Tělo</span>
-        <span class="venn__label venn__label--4">Životní<br />styl</span>
+    <!-- ===== PROGRAM ===== -->
+    <section class="program" id="program" aria-labelledby="program-title">
+      <div class="wrap grid sec-head">
+        <div class="sec-head__title">
+          <p class="eyebrow">Program</p>
+          <h2 id="program-title" class="js-reveal">Budeme se věnovat <em>tomu:</em></h2>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ---------- PROGRAM: BUDEME SE VĚNOVAT TOMU ---------- -->
-  <section class="section program" id="program">
-    <div class="container">
-      <div class="section__head reveal">
-        <h2>Budeme se věnovat tomu:</h2>
-        <span class="heart-rule"><i></i><span>♥</span><i></i></span>
+      <div class="wrap">
+        <ol class="svc-list">
+          <li class="svc">
+            <span class="svc__n tnum" aria-hidden="true">01</span>
+            <h3 class="svc__name">Jak číst projevy pleti v&nbsp;souvislostech</h3>
+            <p class="svc__desc">Pochopíme, co nám pleť říká a&nbsp;jaké souvislosti za tím mohou být.</p>
+          </li>
+          <li class="svc">
+            <span class="svc__n tnum" aria-hidden="true">02</span>
+            <h3 class="svc__name">Jak lépe porozumět vnitřním příčinám kožních problémů</h3>
+            <p class="svc__desc">Podíváme se hlouběji na faktory, které ovlivňují zdraví pleti.</p>
+          </li>
+          <li class="svc">
+            <span class="svc__n tnum" aria-hidden="true">03</span>
+            <h3 class="svc__name">Jak vést hlubší a&nbsp;hodnotnější komunikaci s&nbsp;klientkami</h3>
+            <p class="svc__desc">Naučíme se klást ty správné otázky a&nbsp;vést rozhovor, který má smysl.</p>
+          </li>
+          <li class="svc">
+            <span class="svc__n tnum" aria-hidden="true">04</span>
+            <h3 class="svc__name">Jak posílit svou odbornost a&nbsp;odlišit svůj přístup od běžné praxe</h3>
+            <p class="svc__desc">Získáte znalosti, které vás posunou a&nbsp;podpoří vaši profesní jistotu.</p>
+          </li>
+        </ol>
       </div>
+    </section>
 
-      <div class="program__list">
-        <article class="prog-item reveal">
-          <span class="prog-item__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-          </span>
-          <div class="prog-item__body">
-            <h3>Jak číst projevy pleti v&nbsp;souvislostech</h3>
-            <p>Pochopíme, co nám pleť říká a jaké souvislosti za tím mohou být.</p>
-          </div>
-        </article>
-
-        <article class="prog-item reveal">
-          <span class="prog-item__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4-2.5-7-5.5-7-9 2 .5 3.5 1.5 4.5 3C10 11 11 9 12 7c1 2 2 4 2.5 7 1-1.5 2.5-2.5 4.5-3 0 3.5-3 6.5-7 9Z"/><path d="M12 20v-6"/></svg>
-          </span>
-          <div class="prog-item__body">
-            <h3>Jak lépe porozumět vnitřním příčinám kožních problémů</h3>
-            <p>Podíváme se hlouběji na faktory, které ovlivňují zdraví pleti.</p>
-          </div>
-        </article>
-
-        <article class="prog-item reveal">
-          <span class="prog-item__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-1-1.7V7a2 2 0 0 1 2-2Z"/></svg>
-          </span>
-          <div class="prog-item__body">
-            <h3>Jak vést hlubší a hodnotnější komunikaci s&nbsp;klientkami</h3>
-            <p>Naučíme se klást ty správné otázky a vést rozhovor, který má smysl.</p>
-          </div>
-        </article>
-
-        <article class="prog-item reveal">
-          <span class="prog-item__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.2l1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg>
-          </span>
-          <div class="prog-item__body">
-            <h3>Jak posílit svou odbornost a odlišit svůj přístup od běžné praxe</h3>
-            <p>Získáte znalosti, které vás posunou a podpoří vaši profesní jistotu.</p>
-          </div>
-        </article>
+    <!-- ===== PRAKTICKÉ INFORMACE ===== -->
+    <section class="facts" id="info" aria-labelledby="info-title">
+      <div class="wrap grid">
+        <div class="facts__head">
+          <h2 id="info-title" class="js-reveal">Praktické <em>informace</em></h2>
+        </div>
+        <table class="ledger facts__table" aria-labelledby="info-title">
+          <tbody>
+            <tr><th scope="row">Termíny</th><td class="tbd">upřesníme</td></tr>
+            <tr><th scope="row">Místo konání</th><td>Šaldova 16, Praha&nbsp;8 – Karlín</td></tr>
+            <tr><th scope="row">Čas</th><td class="tnum">10:00–17:00</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ---------- PRAKTICKÉ INFORMACE ---------- -->
-  <section class="section info" id="info">
-    <div class="container">
-      <div class="section__head reveal">
-        <h2>Praktické informace</h2>
-        <span class="heart-rule"><i></i><span>♥</span><i></i></span>
-      </div>
-
-      <div class="info__grid">
-        <article class="info-card reveal">
-          <span class="info-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
-          </span>
-          <h3>Termíny</h3>
-          <p class="info-card__big tbd">upřesníme</p>
-        </article>
-
-        <article class="info-card reveal">
-          <span class="info-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-3.5 7-6.8 7-10.5A7 7 0 0 0 5 10.5C5 14.2 8 17.5 12 21Z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
-          </span>
-          <h3>Místo konání</h3>
-          <p class="info-card__big">Šaldova 16<br />Praha 8 – Karlín</p>
-        </article>
-
-        <article class="info-card reveal">
-          <span class="info-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          </span>
-          <h3>Čas</h3>
-          <p class="info-card__big">10:00&nbsp;–&nbsp;17:00</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ---------- REZERVACE ---------- -->
-  <section class="section rezervace" id="rezervace">
-    <div class="container">
-      <div class="rez-cta reveal">
-        <span class="heart-rule heart-rule--light"><i></i><span>♥</span><i></i></span>
-        <h2>Rezervujte si své místo</h2>
-        <address class="rez-cta__contacts">
-          <a href="mailto:vformanova@centrum.cz"><span aria-hidden="true">✉</span> vformanova@centrum.cz</a>
-          <a href="tel:+420603268256"><span aria-hidden="true">✆</span> 603 268 256</a>
+    <!-- ===== REZERVACE — invertovaná sekce ===== -->
+    <section class="d-cta invert" id="rezervace" aria-labelledby="rezervace-title">
+      <div class="wrap grid">
+        <h2 id="rezervace-title" class="d-cta__title js-reveal">Rezervujte si své <em>místo</em></h2>
+        <address class="d-cta__contacts">
+          <p class="big-mail"><a class="u-link" href="mailto:vformanova@centrum.cz">vformanova<wbr />@centrum.cz</a></p>
+          <p class="d-cta__phone"><a class="u-link tnum" href="tel:+420603268256">603&nbsp;268&nbsp;256</a></p>
         </address>
-        <a class="btn btn--light" href="vzdelavani.html?seminar=plet-v-souvislostech#rezervace">Rezervační formulář <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="script rez-cta__script">Budu ráda, pokud se potkáme! <span class="heart">♥</span></p>
+        <div class="d-cta__action">
+          <p><a class="btn" href="vzdelavani.html?seminar=plet-v-souvislostech#rezervace">Rezervační formulář</a></p>
+          <p class="note">Budu ráda, pokud se potkáme!</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   </main>
 
-  <footer class="site-footer edu-footer">
-    <div class="container">
-      <img src="assets/img/logo.png" alt="" class="edu-footer__logo" />
-      <p>© <span id="year"></span> Vitality Way · Seminář „Pleť v souvislostech"</p>
-      <p><a href="vzdelavani.html">Všechny semináře a workshopy</a> · <a href="index.html">Kosmetický salon Vitality Way</a></p>
+  <footer class="site-footer">
+    <div class="wrap grid footer__inner">
+      <div class="footer__brand">
+        <span class="footer__seal"><img src="assets/img/logo.png" alt="" width="38" height="38" /></span>
+        <span class="footer__name">Vitality Way</span>
+      </div>
+      <div class="footer__colophon">
+        <p>Seminář „Pleť v&nbsp;souvislostech“</p>
+        <p>Šaldova 16, Praha&nbsp;8 – Karlín</p>
+      </div>
+      <ul class="footer__links">
+        <li><a class="u-link" href="vzdelavani.html">Všechny semináře a&nbsp;workshopy</a></li>
+        <li><a class="u-link" href="index.html">Kosmetický salon Vitality Way</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="footer__legal">© <span id="year"></span> Vitality Way</p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=9"></script>
+  <script src="assets/js/site.js?v=1"></script>
 </body>
 </html>

@@ -3,177 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#5a2634" />
+  <meta name="theme-color" content="#f4eadc" />
   <title>Semináře a workshopy | Vitality Way</title>
   <meta name="description" content="Semináře a workshopy Vitality Way — praktické workshopy pro veřejnost a odborné semináře pro kosmetičky." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Vitality Way" />
+  <meta property="og:title" content="Semináře a workshopy | Vitality Way" />
+  <meta property="og:description" content="Praktické workshopy pro veřejnost a odborné semináře pro kosmetičky." />
+
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="assets/css/base.css?v=11" />
-  <link rel="stylesheet" href="assets/css/vzdelavani.css?v=12" />
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..600;1,400..500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" />
+  <link rel="stylesheet" href="assets/css/site.css?v=2" />
+  <link rel="stylesheet" href="assets/css/seminare.css?v=1" />
 </head>
-<body class="edu">
+<body class="theme-wine">
   <a class="skip-link" href="#main">Přeskočit na obsah</a>
 
   <header class="site-header">
-    <div class="container">
-      <nav class="nav" aria-label="Hlavní navigace">
-        <a href="index.html" class="nav__brand">
-          <img src="assets/img/logo.png" alt="" />
-          <span>Vitality Way</span>
-        </a>
-        <ul class="nav__links">
-          <li><a href="#verejnost">Pro veřejnost</a></li>
-          <li><a href="#profesionalove">Pro profesionály</a></li>
-          <li><a href="#rezervace">Rezervace</a></li>
-          <li><a href="index.html" class="nav__cta">Kosmetický salon</a></li>
-        </ul>
-        <button class="nav__toggle" aria-label="Otevřít menu" aria-expanded="false">
-          <span></span><span></span><span></span>
+    <div class="wrap site-header__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.png" alt="" width="38" height="38" />
+        <span>Vitality Way</span>
+      </a>
+      <nav aria-label="Hlavní navigace">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          Menu <span class="menu-toggle__bars" aria-hidden="true"></span>
         </button>
+        <ul class="menu" id="menu">
+          <li><a href="#verejnost" class="u-hover">Pro veřejnost</a></li>
+          <li><a href="#profesionalove" class="u-hover">Pro profesionály</a></li>
+          <li><a href="#rezervace" class="u-hover">Rezervace</a></li>
+          <li><a href="index.html" class="menu__cross">Kosmetický salon</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
 
-  <!-- ---------- ÚVOD ---------- -->
-  <section class="sem-hero">
-    <div class="container sem-hero__inner reveal">
-      <h1 class="sem-hero__title">Semináře a workshopy</h1>
-      <span class="heart-rule"><i></i><span>♥</span><i></i></span>
-      <nav class="sem-cats" aria-label="Kategorie seminářů">
-        <a href="#verejnost" class="sem-cat sem-cat--public">
-          <span class="sem-cat__label">Pro veřejnost</span>
-          <span class="sem-cat__text">Praktické workshopy, při kterých lépe poznáte svou pleť a naučíte se o ni pečovat doma.</span>
-          <span class="sem-cat__go" aria-hidden="true">↓</span>
-        </a>
-        <a href="#profesionalove" class="sem-cat sem-cat--pro">
-          <span class="sem-cat__label">Pro profesionály</span>
-          <span class="sem-cat__text">Odborné semináře pro kosmetičky, které chtějí prohloubit své znalosti a rozšířit pohled na péči o pleť.</span>
-          <span class="sem-cat__go" aria-hidden="true">↓</span>
-        </a>
-      </nav>
-    </div>
-  </section>
-
-  <!--
-    KARTA SEMINÁŘE — jak doplnit údaje:
-    - popis: nahraďte text v <p class="seminar__desc">
-    - termín / kapacita / cena: nahraďte „upřesníme" v <dd> a smažte u něj class="tbd"
-    - nový seminář: zkopírujte celý <article> a do rezervačního formuláře
-      přidejte <option> se stejnou hodnotou jako v odkazu ?seminar=…
-  -->
-
-  <!-- ---------- PRO VEŘEJNOST ---------- -->
-  <section class="section sem-group sem-group--public" id="verejnost" aria-labelledby="verejnost-title">
-    <div class="container">
-      <header class="section__head reveal">
-        <p class="eyebrow sem-group__eyebrow">Workshopy</p>
-        <h2 id="verejnost-title">Pro veřejnost</h2>
-        <p class="sem-group__intro">Praktické workshopy, při kterých lépe poznáte svou pleť a naučíte se o ni pečovat doma.</p>
-      </header>
-
-      <div class="seminars">
-        <article class="seminar reveal" id="cas-pro-mamu-a-dceru">
-          <h3 class="seminar__title">Čas pro mámu a dceru</h3>
-          <p class="seminar__desc tbd">Popis workshopu doplníme.</p>
-          <dl class="seminar__meta">
-            <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
-          </dl>
-          <div class="seminar__actions">
-            <a class="btn btn--wine" href="?seminar=cas-pro-mamu-a-dceru#rezervace">Rezervovat <span class="arrow" aria-hidden="true">→</span></a>
+    <!-- ===== ÚVOD ===== -->
+    <section class="s-head" aria-labelledby="s-title">
+      <div class="wrap grid">
+        <h1 id="s-title" class="s-head__title">Semináře a&nbsp;<em>workshopy</em></h1>
+        <nav class="blocks s-head__cats" aria-label="Kategorie seminářů">
+          <div class="block">
+            <p class="block__title"><a href="#verejnost">Pro veřejnost</a></p>
+            <p>Praktické workshopy, při kterých lépe poznáte svou pleť a&nbsp;naučíte se o&nbsp;ni pečovat doma.</p>
           </div>
-        </article>
-
-        <article class="seminar reveal" id="moje-prvni-pece-o-plet">
-          <h3 class="seminar__title">Moje první péče o pleť</h3>
-          <p class="seminar__desc tbd">Popis workshopu doplníme.</p>
-          <dl class="seminar__meta">
-            <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
-          </dl>
-          <div class="seminar__actions">
-            <a class="btn btn--wine" href="?seminar=moje-prvni-pece-o-plet#rezervace">Rezervovat <span class="arrow" aria-hidden="true">→</span></a>
+          <div class="block">
+            <p class="block__title"><a href="#profesionalove">Pro profesionály</a></p>
+            <p>Odborné semináře pro kosmetičky, které chtějí prohloubit své znalosti a&nbsp;rozšířit pohled na péči o&nbsp;pleť.</p>
           </div>
-        </article>
-
-        <article class="seminar reveal" id="poznej-svoji-plet">
-          <h3 class="seminar__title">Poznej svoji pleť a nauč se ji poslouchat</h3>
-          <p class="seminar__desc tbd">Popis workshopu doplníme.</p>
-          <dl class="seminar__meta">
-            <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
-          </dl>
-          <div class="seminar__actions">
-            <a class="btn btn--wine" href="?seminar=poznej-svoji-plet#rezervace">Rezervovat <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-        </article>
+        </nav>
       </div>
-    </div>
-  </section>
-
-  <!-- ---------- PRO PROFESIONÁLY ---------- -->
-  <section class="section sem-group sem-group--pro" id="profesionalove" aria-labelledby="pro-title">
-    <div class="container">
-      <header class="section__head reveal">
-        <p class="eyebrow sem-group__eyebrow">Semináře</p>
-        <h2 id="pro-title">Pro profesionály</h2>
-        <p class="sem-group__intro">Odborné semináře pro kosmetičky, které chtějí prohloubit své znalosti a rozšířit pohled na péči o pleť.</p>
-      </header>
-
-      <div class="seminars">
-        <article class="seminar reveal" id="plet-v-souvislostech">
-          <h3 class="seminar__title">Pleť v souvislostech</h3>
-          <p class="seminar__desc">Propojení kosmetické praxe s principy tradiční čínské medicíny a celostním přístupem.</p>
-          <dl class="seminar__meta">
-            <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
-            <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
-          </dl>
-          <div class="seminar__actions">
-            <a class="btn btn--wine" href="?seminar=plet-v-souvislostech#rezervace">Rezervovat <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="seminar__more" href="plet-v-souvislostech.html">Více o semináři</a>
-          </div>
-        </article>
+      <div class="wrap">
+        <p class="colophon tnum">
+          <span>vformanova@centrum.cz</span>
+          <span>603&nbsp;268&nbsp;256</span>
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ---------- REZERVACE ---------- -->
-  <section class="section rezervace" id="rezervace">
-    <div class="container">
-      <div class="section__head reveal">
-        <span class="heart-rule"><i></i><span>♥</span><i></i></span>
-        <h2>Rezervujte si své místo</h2>
+    <!--
+      SEMINÁŘ — jak doplnit údaje:
+      - popis: nahraďte text v <p class="event__desc"> a smažte u něj „tbd"
+      - termín / kapacita / cena: nahraďte „upřesníme" v <dd> a smažte u něj class="tbd"
+      - nový seminář: zkopírujte celý <article> a do rezervačního formuláře
+        přidejte <option> se stejnou hodnotou jako v odkazu ?seminar=…
+    -->
+
+    <!-- ===== PRO VEŘEJNOST ===== -->
+    <section class="group" id="verejnost" aria-labelledby="verejnost-title">
+      <div class="wrap grid sec-head">
+        <div class="sec-head__title">
+          <p class="eyebrow">Workshopy</p>
+          <h2 id="verejnost-title" class="js-reveal">Pro <em>veřejnost</em></h2>
+        </div>
+        <p class="sec-head__intro">Praktické workshopy, při kterých lépe poznáte svou pleť a&nbsp;naučíte se o&nbsp;ni pečovat doma.</p>
       </div>
 
-      <div class="rez-box reveal">
-        <aside class="rez-box__aside">
-          <span class="rez-box__heart" aria-hidden="true">♥</span>
-          <p class="rez-box__label">Kontakt</p>
-          <address class="rez-box__contacts">
-            <a href="mailto:vformanova@centrum.cz" class="rez-line">
-              <span class="rez-line__ico" aria-hidden="true">✉</span>
-              <span>vformanova@centrum.cz</span>
-            </a>
-            <a href="tel:+420603268256" class="rez-line">
-              <span class="rez-line__ico" aria-hidden="true">✆</span>
-              <span>603 268 256</span>
-            </a>
+      <div class="wrap">
+        <div class="schedule">
+          <div class="schedule__head" aria-hidden="true">
+            <span></span><span>Termín</span><span>Kapacita</span><span>Cena</span><span></span>
+          </div>
+
+          <article class="event" id="cas-pro-mamu-a-dceru">
+            <div class="event__main">
+              <h3>Čas pro mámu a&nbsp;dceru</h3>
+              <p class="event__desc tbd">Popis workshopu doplníme.</p>
+            </div>
+            <dl class="event__meta">
+              <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
+            </dl>
+            <p class="event__actions">
+              <a class="u-link" href="?seminar=cas-pro-mamu-a-dceru#rezervace">Rezervovat</a>
+            </p>
+          </article>
+
+          <article class="event" id="moje-prvni-pece-o-plet">
+            <div class="event__main">
+              <h3>Moje první péče o&nbsp;pleť</h3>
+              <p class="event__desc tbd">Popis workshopu doplníme.</p>
+            </div>
+            <dl class="event__meta">
+              <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
+            </dl>
+            <p class="event__actions">
+              <a class="u-link" href="?seminar=moje-prvni-pece-o-plet#rezervace">Rezervovat</a>
+            </p>
+          </article>
+
+          <article class="event" id="poznej-svoji-plet">
+            <div class="event__main">
+              <h3>Poznej svoji pleť a&nbsp;nauč se ji poslouchat</h3>
+              <p class="event__desc tbd">Popis workshopu doplníme.</p>
+            </div>
+            <dl class="event__meta">
+              <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
+            </dl>
+            <p class="event__actions">
+              <a class="u-link" href="?seminar=poznej-svoji-plet#rezervace">Rezervovat</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRO PROFESIONÁLY — invertovaná sekce ===== -->
+    <section class="group group--pro invert" id="profesionalove" aria-labelledby="pro-title">
+      <div class="wrap grid sec-head">
+        <div class="sec-head__title">
+          <p class="eyebrow">Semináře</p>
+          <h2 id="pro-title" class="js-reveal">Pro <em>profesionály</em></h2>
+        </div>
+        <p class="sec-head__intro">Odborné semináře pro kosmetičky, které chtějí prohloubit své znalosti a&nbsp;rozšířit pohled na péči o&nbsp;pleť.</p>
+      </div>
+
+      <div class="wrap">
+        <div class="schedule">
+          <div class="schedule__head" aria-hidden="true">
+            <span></span><span>Termín</span><span>Kapacita</span><span>Cena</span><span></span>
+          </div>
+
+          <article class="event" id="plet-v-souvislostech">
+            <div class="event__main">
+              <h3>Pleť v&nbsp;souvislostech</h3>
+              <p class="event__desc">Propojení kosmetické praxe s&nbsp;principy tradiční čínské medicíny a&nbsp;celostním přístupem.</p>
+            </div>
+            <dl class="event__meta">
+              <div><dt>Termín</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Kapacita</dt><dd class="tbd">upřesníme</dd></div>
+              <div><dt>Cena</dt><dd class="tbd">upřesníme</dd></div>
+            </dl>
+            <p class="event__actions">
+              <a class="u-link" href="?seminar=plet-v-souvislostech#rezervace">Rezervovat</a>
+              <a class="u-link" href="plet-v-souvislostech.html">Více o&nbsp;semináři</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REZERVACE ===== -->
+    <section class="booking" id="rezervace" aria-labelledby="rezervace-title">
+      <div class="wrap grid">
+        <div class="booking__intro">
+          <p class="eyebrow">Kontakt</p>
+          <h2 id="rezervace-title" class="js-reveal">Rezervujte si své <em>místo</em></h2>
+          <address>
+            <p class="big-mail booking__mail"><a class="u-link" href="mailto:vformanova@centrum.cz">vformanova<wbr />@centrum.cz</a></p>
+            <p class="booking__phone"><a class="u-link tnum" href="tel:+420603268256">603&nbsp;268&nbsp;256</a></p>
           </address>
-          <p class="script rez-box__script">Budu ráda,<br />pokud se potkáme! <span class="heart">♥</span></p>
-        </aside>
+          <p class="note booking__note">Budu ráda, pokud se potkáme!</p>
+        </div>
 
-        <div class="rez-box__form">
-          <p class="rez-box__form-title">Rezervační formulář</p>
-          <form id="order-form" class="order__form" novalidate>
+        <div class="booking__form">
+          <h3>Rezervační formulář</h3>
+          <form id="order-form" class="order" novalidate>
             <div class="field field--full">
               <label for="seminar">Seminář / workshop <span class="req">*</span></label>
               <div class="select-wrap">
@@ -205,7 +222,7 @@
               <input id="email" name="email" type="email" autocomplete="email" required />
             </div>
             <div class="field">
-              <label for="ulice">Ulice a č.p. <span class="req">*</span></label>
+              <label for="ulice">Ulice a&nbsp;č.p. <span class="req">*</span></label>
               <input id="ulice" name="ulice" type="text" autocomplete="street-address" required />
             </div>
 
@@ -226,29 +243,39 @@
             <div class="field field--full">
               <label class="consent">
                 <input type="checkbox" name="souhlas" required />
-                <span class="consent__text">Souhlas s <strong>obchodními podmínkami</strong> a se zpracováním osobních údajů podle zákona č. 101/2000 sb., zákon o ochraně údajů. Informace získané v dotazníku nebudou poskytovány třetím stranám a budou využity pouze pro potřeby Vitality Way. Osobní údaje mohou být vymazány na základě Vašeho požadavku, stejným způsobem, jako byly zadány. <span class="req">*</span></span>
+                <span class="consent__text">Souhlas s <strong>obchodními podmínkami</strong> a&nbsp;se zpracováním osobních údajů podle zákona č.&nbsp;101/2000 sb., zákon o&nbsp;ochraně údajů. Informace získané v&nbsp;dotazníku nebudou poskytovány třetím stranám a&nbsp;budou využity pouze pro potřeby Vitality Way. Osobní údaje mohou být vymazány na základě Vašeho požadavku, stejným způsobem, jako byly zadány. <span class="req">*</span></span>
               </label>
             </div>
 
             <div class="field field--full order__actions">
-              <button type="submit" class="btn btn--wine">Odeslat objednávku <span class="arrow" aria-hidden="true">→</span></button>
+              <button type="submit" class="btn">Odeslat objednávku</button>
             </div>
           </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   </main>
 
-  <footer class="site-footer edu-footer">
-    <div class="container">
-      <img src="assets/img/logo.png" alt="" class="edu-footer__logo" />
-      <p>© <span id="year"></span> Vitality Way · Semináře a workshopy</p>
-      <p><a href="index.html">Kosmetický salon Vitality Way</a></p>
+  <footer class="site-footer">
+    <div class="wrap grid footer__inner">
+      <div class="footer__brand">
+        <span class="footer__seal"><img src="assets/img/logo.png" alt="" width="38" height="38" /></span>
+        <span class="footer__name">Vitality Way</span>
+      </div>
+      <div class="footer__colophon">
+        <p>Semináře a&nbsp;workshopy</p>
+        <p><a class="u-link" href="mailto:vformanova@centrum.cz">vformanova@centrum.cz</a> · <a class="u-link tnum" href="tel:+420603268256">603&nbsp;268&nbsp;256</a></p>
+      </div>
+      <ul class="footer__links">
+        <li><a class="u-link" href="index.html">Kosmetický salon Vitality Way</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="footer__legal">© <span id="year"></span> Vitality Way</p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=9"></script>
+  <script src="assets/js/site.js?v=1"></script>
 </body>
 </html>

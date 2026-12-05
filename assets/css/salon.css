@@ -1,342 +1,240 @@
-/* ============================================================
-   Vitality Way — SALON — zeleno-bílý design
-   ============================================================ */
+/* =============================================================
+   Vitality Way — hlavní stránka salonu (index.html)
+   Základ (tokeny, mřížka, hlavička, komponenty) je v site.css.
+   Rytmus: úvod / o mně 120·72 / motto 72·96 / služby 72·120 /
+   semináře 160·120 / galerie 96·72 / kontakt 120·160
+   ============================================================= */
 
-.salon {
-  --c-bg: #ffffff;
-  --c-text: #33402e;
-  --c-green: #4f7d4a;
-  --c-green-dark: #34592f;
-  --c-green-soft: #eef4ea;
-  --c-green-softer: #f5f9f2;
-  --c-muted: #6d7a66;
-  --c-wine: #5a2634;      /* barva sekce Vzdělávání */
-  --c-wine-dark: #3d1620;
-  --c-rose: #9d5c68;
-  --accent: var(--c-green);
+/* ---------- ÚVOD ---------- */
+.hero {
+  overflow-x: clip;
+  padding-top: calc(var(--header-h) + clamp(1.25rem, 4vw, 3.5rem));
 }
-
-/* header */
-.salon .site-header { background: rgba(255, 255, 255, 0.8); }
-.salon .nav__brand { color: #4f7a3d; }
-.salon .nav__links a { color: var(--c-text); }
-.salon .nav__links a:hover { color: var(--c-green); }
-.salon .nav__toggle { color: var(--c-green-dark); }
-
-/* zvýrazněný odkaz na kurz v menu */
-.salon .nav__links a.nav__cta {
-  color: #fff;
-  background: var(--c-wine);
-  padding: 0.55rem 1.15rem;
-  border-radius: 999px;
-  font-weight: 600;
-  transition: background 0.3s var(--ease);
+.hero__grid { row-gap: 2.75rem; align-items: center; }
+.hero__text .eyebrow { margin-bottom: 1.5rem; }
+.hero__lead {
+  max-width: 36rem;
+  margin-top: 1.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
 }
-.salon .nav__links a.nav__cta::after { display: none; }
-.salon .nav__links a.nav__cta:hover { background: var(--c-wine-dark); color: #fff; }
-
-.accent { color: var(--c-green); }
-
-/* buttons */
-.btn--filled {
-  background: var(--c-green);
-  color: #fff;
-  box-shadow: 0 12px 28px -10px var(--c-green);
-}
-.btn--filled:hover { background: var(--c-green-dark); box-shadow: 0 18px 34px -12px var(--c-green-dark); }
-.btn--ghost {
-  border-color: rgba(79, 125, 74, 0.4);
-  color: var(--c-green-dark);
-}
-.btn--ghost:hover { background: var(--c-green-soft); border-color: var(--c-green); }
-
-/* ---------- HERO ---------- */
-.s-hero {
-  position: relative;
-  background:
-    radial-gradient(120% 90% at 100% 0%, var(--c-green-soft), transparent 55%),
-    linear-gradient(180deg, var(--c-green-softer) 0%, #ffffff 100%);
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem);
-  overflow: hidden;
-}
-.s-hero__inner {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
-}
-.s-hero__eyebrow { color: var(--c-green); margin-bottom: 1.2rem; }
-
-.s-hero__title {
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
-  color: var(--c-green-dark);
-  letter-spacing: -0.01em;
-}
-.s-hero__title em { font-style: italic; font-weight: 500; color: var(--c-green); }
-.s-hero__lead {
-  margin-top: 1.5rem;
-  max-width: 520px;
-  color: var(--c-muted);
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-  line-height: 1.8;
-}
-.s-hero__actions {
-  margin-top: 2.2rem;
+.hero__cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-}
-.s-hero__visual { position: relative; }
-.s-hero__photo {
-  width: 100%;
-  height: auto;              /* ať rozhoduje aspect-ratio, ne atribut height */
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 15%;   /* držet obličej v záběru */
-  border-radius: 26px;
-  box-shadow: var(--shadow-md);
-}
-.s-hero__leaf {
-  position: absolute;
-  inset: auto -22px -22px auto;
-  width: 120px; height: 120px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--c-green);
-  opacity: 0.14;
-  z-index: -1;
-}
-
-/* ---------- photo placeholders ---------- */
-.photo-placeholder {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  color: var(--c-green);
-  background:
-    repeating-linear-gradient(-45deg, rgba(79,125,74,0.05) 0 12px, transparent 12px 24px),
-    var(--c-green-soft);
-  border: 1.5px dashed rgba(79, 125, 74, 0.35);
-  border-radius: 18px;
-  text-align: center;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
-  min-height: 160px;
+  gap: 1rem 1.75rem;
+  margin-top: 2.25rem;
 }
-.photo-placeholder svg { width: 44px; height: 44px; opacity: 0.7; }
-.photo-placeholder--portrait { aspect-ratio: 4 / 5; }
+.hero__second { font-weight: 500; color: var(--moss); }
 
-/* fotka v sekci O mně */
-.o-mne__img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+/* jedna fotka — z ošetření */
+.hero__photo {
+  width: min(84%, 24rem);
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  object-position: center 18%;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
+  object-position: 55% 30%;
+}
+@media (min-width: 1024px) {
+  .hero__text { grid-column: 1 / 8; }
+  .hero__photo {
+    grid-column: 9 / 13;
+    justify-self: end;
+    width: 100%;
+    max-width: 24rem;
+  }
+}
+/* od 1280 px je místa dost — text se odsadí o sloupec */
+@media (min-width: 1280px) {
+  .hero__text { grid-column: 2 / 8; }
 }
 
 /* ---------- O MNĚ ---------- */
-.o-mne__grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+.about { padding-block: var(--s-120) var(--s-72); }
+.about__text .eyebrow { margin-bottom: 1.25rem; }
+.about__text h2 { margin-bottom: 1.75rem; }
+.about__lead { font-size: 1.25rem; line-height: 1.55; }
+.about__text p + p { margin-top: 1.1rem; }
+
+.about__aside { margin-top: 3rem; }
+.about__label {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--moss-mid);
 }
-.o-mne__text h2 {
-  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-  color: var(--c-green-dark);
-  margin: 0.6rem 0 1.4rem;
+.about__label span { color: var(--clay); margin-inline: 0.2em; }
+/* menší portrét nad poznámkami */
+.about__photo {
+  width: min(100%, 13rem);
+  margin-top: 1.25rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
 }
-.o-mne__text p { color: var(--c-muted); margin-bottom: 1.1rem; font-size: 1.04rem; line-height: 1.8; }
-.o-mne__sign {
-  font-family: var(--font-script);
-  font-size: 1.7rem !important;
-  color: var(--c-green) !important;
-  margin-top: 0.4rem;
+.notes { margin-top: 1rem; border-top: 1px solid var(--line-strong); font-size: var(--t-small); }
+.about__photo + .notes { margin-top: 1.5rem; }
+.notes div { padding-block: 0.7rem 0.75rem; border-bottom: 1px solid var(--line); }
+.notes dt {
+  font-size: var(--t-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.notes dd { margin-top: 0.1rem; color: var(--ink); }
+
+@media (min-width: 1024px) {
+  .about__text { grid-column: 2 / 7; }
+  .about__aside { grid-column: 9 / 13; margin-top: 0.4rem; }
+  .about__sticky {
+    position: sticky;
+    top: calc(var(--header-h-small) + 2rem);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+  .about__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: start;
+    white-space: nowrap;
+  }
+  .about__photo { margin-top: 0; }
+}
+
+/* ---------- MOTTO (jediný předimenzovaný prvek) ---------- */
+.motto { padding-block: var(--s-72) var(--s-96); }
+.motto blockquote p {
+  max-width: none;
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(2.6rem, 7.4vw, 7.25rem);
+  font-variation-settings: 'SOFT' 100;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--moss);
+  text-wrap: balance;
+}
+.motto em { font-style: italic; color: var(--moss-mid); }
+@media (min-width: 1024px) {
+  .motto blockquote { padding-left: calc((100% - 11 * var(--gutter)) / 12 + var(--gutter)); }
 }
 
 /* ---------- SLUŽBY ---------- */
-.sluzby { background: var(--c-green-softer); }
-.sluzby .section__head h2 { color: var(--c-green-dark); }
-.sluzby__intro { color: var(--c-muted); margin-top: 1rem; }
-.services {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1rem, 2vw, 1.6rem);
+.services { padding-block: var(--s-72) var(--s-120); border-top: 1px solid var(--line); }
+.services__brands {
+  margin-top: 1.75rem;
+  font-size: var(--t-small);
+  color: var(--ink-soft);
 }
-.service {
-  background: #fff;
-  border: 1px solid rgba(79, 125, 74, 0.12);
-  border-radius: var(--radius);
-  padding: 2rem 1.7rem;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+.services__brands strong { font-weight: 500; color: var(--ink); }
+@media (min-width: 768px) {
+  .services__brands { padding-left: calc(5.5rem + var(--gutter) + 1rem); }
 }
-.service:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-.service__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 56px; height: 56px;
-  margin-bottom: 1.1rem;
-  border-radius: 50%;
-  background: var(--c-green-soft);
-  color: var(--c-green);
-  font-size: 1.5rem;
-}
-.service h3 { color: var(--c-green-dark); font-size: 1.2rem; margin-bottom: 0.55rem; }
-.service p { color: var(--c-muted); font-size: 0.96rem; line-height: 1.65; }
-.sluzby__products {
-  margin-top: clamp(1.6rem, 3vw, 2.4rem);
-  text-align: center;
-  color: var(--c-muted);
-  font-size: 0.98rem;
-  max-width: 780px;
-  margin-inline: auto;
-  line-height: 1.7;
-}
-.sluzby__products strong { color: var(--c-green-dark); font-weight: 600; }
 
-/* ---------- SEMINÁŘE A WORKSHOPY ---------- */
-.kurz { padding-block: clamp(3rem, 6vw, 5rem); }
-.kurz__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(1.4rem, 3vw, 2rem);
-  padding: clamp(2rem, 5vw, 3.5rem);
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--c-wine) 0%, var(--c-wine-dark) 100%);
-  color: #ecd3c6;
-  box-shadow: var(--shadow-md);
+/* ---------- SEMINÁŘE (invertovaná sekce) ---------- */
+.seminars { padding-block: var(--s-160) var(--s-120); }
+.seminars__more { margin-top: 2.5rem; font-size: 1.125rem; font-weight: 500; }
+@media (min-width: 1024px) {
+  .seminars__title { grid-column: 2 / 10; }
+  .seminars .blocks,
+  .seminars__more { grid-column: 2 / 13; }
+  .seminars__more { margin-top: 3.5rem; }
 }
-.kurz__card h2 { color: #fff; font-size: clamp(1.9rem, 4.2vw, 3rem); }
-.kurz__cats {
+
+/* ---------- GALERIE: rámečky různých proporcí ---------- */
+.gallery { padding-block: var(--s-96) var(--s-72); }
+@media (min-width: 1024px) {
+  .gallery .sec-head__title { grid-column: 2 / 8; }
+  .gallery .note { grid-column: 8 / 13; justify-self: end; text-align: right; }
+}
+
+.gallery__frames {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 1.6rem);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--paper-dim);
+  background-image: repeating-linear-gradient(135deg, rgba(27, 32, 25, 0.045) 0 1px, transparent 1px 8px);
+}
+.frame__n {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.8rem;
+  font-size: var(--t-eyebrow);
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+.frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.08) saturate(0.92) contrast(1.04);
 }
-.kurz__cat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: clamp(1.2rem, 2.5vw, 1.6rem);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+.frame:has(img) { background-image: none; }
+.frame:has(img) .frame__n { display: none; }
+
+.frame--1 { aspect-ratio: 3 / 4; grid-column: 1 / 5; }
+.frame--2 { aspect-ratio: 4 / 3; grid-column: 2 / 7; }
+.frame--3 { aspect-ratio: 1;     grid-column: 1 / 4; }
+.frame--4 { aspect-ratio: 3 / 4; grid-column: 4 / 7; }
+.frame--5 { aspect-ratio: 4 / 3; grid-column: 1 / 6; }
+@media (min-width: 1024px) {
+  .gallery__frames { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); }
+  .frame--1 { grid-column: 1 / 5;  grid-row: 1; }
+  .frame--2 { grid-column: 5 / 10; grid-row: 1; align-self: end; }
+  .frame--3 { grid-column: 10 / 13; grid-row: 1; align-self: start; }
+  .frame--4 { grid-column: 6 / 9;  grid-row: 2; }
+  .frame--5 { grid-column: 9 / 13; grid-row: 2; align-self: start; }
 }
-.kurz__cat:hover { background: rgba(255, 255, 255, 0.13); transform: translateY(-3px); }
-.kurz__cat-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+
+/* ---------- KONTAKT: e-mail je hvězda ---------- */
+.contact { padding-block: var(--s-120) var(--s-160); border-top: 1px solid var(--line); }
+.contact__main .eyebrow { margin-bottom: 1.25rem; }
+.contact__lead { margin-top: 1.5rem; }
+.contact .big-mail { margin-top: 2rem; }
+.contact__addr { display: grid; gap: 0.45rem; margin-top: 2.25rem; }
+.contact__parking { color: var(--ink-soft); }
+
+.contact__hours { margin-top: 3.5rem; }
+.hours .is-today th,
+.hours .is-today td { font-weight: 600; color: var(--moss); }
+.hours .is-today th::after {
+  content: 'dnes';
+  margin-left: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #e7b3bd;
+  color: var(--clay-ink);
 }
-.kurz__cat-text { color: #f3dfd4; line-height: 1.6; }
-.btn--light { background: #fff; color: var(--c-wine); }
-.btn--light:hover { background: #f4eadc; }
-
-/* ---------- GALERIE ---------- */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.8rem, 1.8vw, 1.4rem);
-}
-.gallery-grid__item { aspect-ratio: 1 / 1; min-height: 0; }
-
-/* ---------- KONTAKT ---------- */
-.kontakt { background: linear-gradient(180deg, #ffffff, var(--c-green-softer)); }
-.kontakt__card {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+.hours__status {
+  display: flex;
   align-items: center;
-  background: #fff;
-  border: 1px solid rgba(79, 125, 74, 0.14);
-  border-radius: var(--radius);
-  padding: clamp(2rem, 4vw, 3.5rem);
-  box-shadow: var(--shadow-md);
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--moss);
 }
-.kontakt__info h2 { color: var(--c-green-dark); font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin: 0.5rem 0 1rem; }
-.kontakt__lead { color: var(--c-muted); margin-bottom: 1.8rem; }
-.kontakt__list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
-.kontakt__list li { display: flex; align-items: center; gap: 1rem; font-size: 1.08rem; }
-.kontakt__list a:hover { color: var(--c-green); text-decoration: underline; text-underline-offset: 3px; }
-.kontakt__ico {
-  flex: none;
-  display: grid; place-items: center;
-  width: 44px; height: 44px;
+.hours__status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--c-green-soft);
-  color: var(--c-green);
-  font-size: 1.15rem;
+  background: var(--moss-mid);
 }
-.kontakt__list li small { display: block; color: var(--c-muted); font-size: 0.82rem; margin-top: 0.2rem; }
-.kontakt__list li span { line-height: 1.4; }
-.kontakt__maplink-inline {
-  display: inline-block;
-  margin-top: 1.4rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--c-green);
-}
-.kontakt__maplink-inline:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-.kontakt__hours {
-  align-self: stretch;
-  background:
-    radial-gradient(120% 100% at 100% 0, rgba(79,125,74,0.14), transparent 60%),
-    var(--c-green-soft);
-  border: 1px solid rgba(79, 125, 74, 0.16);
-  border-radius: var(--radius);
-  padding: clamp(1.6rem, 3vw, 2.2rem);
-}
-.kontakt__hours h3 { color: var(--c-green-dark); font-size: 1.25rem; margin-bottom: 1rem; }
-.hours-list { list-style: none; display: flex; flex-direction: column; }
-.hours-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(79, 125, 74, 0.16);
-  font-size: 1rem;
-}
-.hours-list li:last-child { border-bottom: 0; }
-.hours-list li span:first-child { color: var(--c-green-dark); font-weight: 600; }
-.hours-list li span:last-child { color: var(--c-muted); }
-.hours-list li.is-closed span:last-child { color: #b06a6a; font-style: italic; }
-
-/* ---------- FOOTER ---------- */
-.salon-footer { background: var(--c-green-dark); color: rgba(255,255,255,0.82); }
-.salon-footer .container { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.salon-footer__logo { width: 52px; margin-bottom: 0.5rem; }
-.salon-footer a { color: #fff; }
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 900px) {
-  .services { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 780px) {
-  .s-hero__inner { grid-template-columns: 1fr; }
-  .s-hero__visual { max-width: 420px; margin-inline: auto; width: 100%; }
-  .o-mne__grid { grid-template-columns: 1fr; }
-  .o-mne__photo { max-width: 360px; }
-  .kontakt__card { grid-template-columns: 1fr; }
-  .kurz__cats { grid-template-columns: 1fr; }
-}
-@media (max-width: 820px) {
-  .salon .nav__links a.nav__cta { display: inline-block; width: auto; margin-top: 0.5rem; padding: 0.7rem 1.3rem; }
-}
-@media (max-width: 560px) {
-  .services { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+.hours__status.is-closed { color: var(--ink-soft); }
+.hours__status.is-closed::before { background: var(--clay); }
+@media (min-width: 1024px) {
+  .contact__main { grid-column: 2 / 8; }
+  .contact__hours { grid-column: 9 / 13; margin-top: 0; align-self: end; }
 }
