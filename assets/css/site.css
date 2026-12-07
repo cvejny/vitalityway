@@ -25,8 +25,7 @@
   --cross: #5a2634;        /* odkaz na druhou část webu (semináře = vínová) */
   --line-strong: #cfc6b3;
 
-  /* písma */
-  --f-display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
+  /* písmo — jedno pro celý web (nadpisy i text), hierarchie jen velikostí a řezem */
   --f-text: 'Archivo', 'Archivo Fallback', 'Helvetica Neue', Arial, sans-serif;
 
   /* typografická škála */
@@ -59,14 +58,7 @@
   :root { --gutter: 32px; }
 }
 
-/* náhradní písma s upravenou metrikou, aby text při načtení fontu neposkakoval */
-@font-face {
-  font-family: 'Fraunces Fallback';
-  src: local('Georgia');
-  size-adjust: 104%;
-  ascent-override: 92%;
-  descent-override: 24%;
-}
+/* náhradní písmo s upravenou metrikou, aby text při načtení fontu neposkakoval */
 @font-face {
   font-family: 'Archivo Fallback';
   src: local('Arial');
@@ -78,6 +70,8 @@
 *,
 *::before,
 *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* atribut hidden musí vyhrát i nad display: flex/grid z tříd */
+[hidden] { display: none !important; }
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -98,18 +92,13 @@ address { font-style: normal; }
 ul, ol { list-style: none; }
 
 h1, h2, h3 {
-  font-family: var(--f-display);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-variation-settings: 'SOFT' 50;
+  font-weight: 500;
   color: var(--moss);
   text-wrap: balance;
 }
-h1 { font-size: var(--t-h1); line-height: 0.98; letter-spacing: -0.02em; }
-h2 { font-size: var(--t-h2); line-height: 1.05; letter-spacing: -0.015em; }
-h3 { font-size: var(--t-h3); line-height: 1.2; }
-h1 em,
-h2 em { font-style: italic; font-variation-settings: 'SOFT' 100; }
+h1 { font-size: var(--t-h1); line-height: 1; letter-spacing: -0.035em; }
+h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -0.03em; }
+h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.01em; }
 p { max-width: 62ch; text-wrap: pretty; }
 
 .eyebrow {
@@ -180,8 +169,6 @@ body::after {
   column-gap: var(--gutter);
 }
 .grid > * { grid-column: 1 / -1; }
-/* vzdálenost od okraje obsahu k okraji okna — pro obrázky přes okraj */
-:root { --bleed: calc(var(--gutter) + max(0px, (100vw - var(--maxw)) / 2)); }
 
 /* ---- Hlavička: průhledná nad úvodem, po 80 px papír + linka ---- */
 .site-header {
@@ -204,20 +191,17 @@ body::after {
   gap: 1.5rem;
   height: 100%;
 }
+/* logo: ikona + nápis VITALITY WAY — obojí jako obrázek z originálního loga,
+   písmo ani barva se nenahrazují (na všech stránkách stejné) */
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
   flex-shrink: 0;
-  font-family: var(--f-display);
-  font-size: 1.3rem;
-  font-variation-settings: 'SOFT' 50;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--moss);
 }
-.brand img { width: 38px; height: 38px; transition: width var(--t-hover), height var(--t-hover); }
-.is-scrolled .brand img { width: 32px; height: 32px; }
+.brand__mark { width: 38px; height: 38px; transition: width var(--t-hover), height var(--t-hover); }
+.brand__text { width: auto; height: 15px; }
+.is-scrolled .brand__mark { width: 32px; height: 32px; }
 
 .menu-toggle {
   display: inline-flex;
@@ -264,9 +248,10 @@ body::after {
 .menu a {
   display: block;
   padding-block: 0.85rem;
-  font-family: var(--f-display);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--moss);
 }
 .menu .menu__cross { color: var(--cross); }
@@ -286,9 +271,10 @@ body::after {
   .menu li + li { border: 0; }
   .menu a {
     padding: 0.3rem 0;
-    font-family: var(--f-text);
     font-size: 0.95rem;
+    font-weight: 400;
     line-height: 1.3;
+    letter-spacing: 0;
     color: var(--ink);
   }
   .menu .menu__cross {
@@ -354,21 +340,13 @@ body::after {
 .site-footer :focus-visible { outline-color: var(--on-moss); }
 .footer__inner { row-gap: 2rem; }
 .footer__brand { display: flex; align-items: center; gap: 0.9rem; }
-.footer__seal {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
+/* na tmavém pozadí (zelená / vínová patička) je celé logo v bílém kolečku,
+   přesně jak vypadá na bílém — nic se nepřebarvuje */
+.footer__logo {
+  width: 136px;
+  height: 136px;
   border-radius: 50%;
-  background: var(--paper);
-  flex: none;
-}
-.footer__seal img { width: 38px; height: 38px; }
-.footer__name {
-  font-family: var(--f-display);
-  font-size: 1.45rem;
-  line-height: 1.1;
-  color: var(--on-moss);
+  background: #fff;
 }
 .footer__colophon p { max-width: none; }
 .footer__colophon p + p { margin-top: 0.2rem; }
@@ -444,10 +422,10 @@ main { display: block; }
 }
 .svc__n {
   grid-row: 1 / span 2;
-  font-family: var(--f-display);
   font-size: 1.75rem;
-  font-variation-settings: 'SOFT' 50;
+  font-weight: 400;
   line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--moss-mid);
   transition: color var(--t-hover);
 }
@@ -474,8 +452,9 @@ main { display: block; }
 .ledger caption {
   padding-bottom: 0.9rem;
   text-align: left;
-  font-family: var(--f-display);
   font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--moss);
 }
 .ledger tr { border-top: 1px solid var(--line-strong); }
@@ -512,16 +491,15 @@ main { display: block; }
 .block { position: relative; padding-block: 2rem 2.25rem; }
 .block + .block { border-top: 1px solid var(--line-strong); }
 .block__title {
-  font-family: var(--f-display);
-  font-variation-settings: 'SOFT' 50;
+  font-weight: 500;
   color: var(--moss);
   max-width: none;
 }
 .block h3,
 .block__title {
   font-size: clamp(2.1rem, 4.4vw, 3.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 .block h3 a,
 .block__title a {
@@ -554,33 +532,32 @@ main { display: block; }
 }
 
 /* údaj, který ještě doplníme */
-.tbd { font-style: italic; color: var(--ink-soft); }
+.tbd { color: var(--ink-soft); }
 .invert .tbd { color: var(--on-moss-soft); }
 
 /* tlačítko na tmavé ploše: papír místo clay (clay na vínové/mechové má malý kontrast) */
 .invert .btn { background: var(--paper); color: var(--moss); }
 .invert .btn:hover { background: #fff; }
 
-/* velký e-mail ve Fraunces */
+/* velký e-mail jako hlavní prvek kontaktu */
 .big-mail {
   --u-base: var(--clay);
   max-width: none;
-  font-family: var(--f-display);
-  font-size: clamp(1.9rem, 5.4vw, 4.25rem);
-  font-variation-settings: 'SOFT' 50;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 3.9vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 .big-mail a { color: var(--moss); padding-bottom: 0.08em; }
 .big-mail a:hover { color: var(--moss-mid); }
 .invert .big-mail a { color: var(--on-moss); }
 
-/* kurzívní poznámka ve Fraunces („Budu ráda…", „Fotografie…") */
+/* krátká poznámka („Budu ráda, pokud se potkáme!") */
 .note {
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  line-height: 1.3;
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   color: var(--moss-mid);
 }
 .invert .note { color: var(--on-moss-soft); }

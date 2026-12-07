@@ -4,7 +4,7 @@
    Základ, téma .theme-wine a sdílené komponenty jsou v site.css.
 
    Rytmus výpisu:  úvod / veřejnost 120·96 / profesionálové 96·160 / rezervace 120·160
-   Rytmus detailu: úvod / jedna z vás 120·72 / celostní 96·120 /
+   Rytmus detailu: úvod / celostní 120·96 / jedna z vás 96·72 /
                    program 72·120 / informace 96·72 / rezervace 160·120
    ============================================================= */
 
@@ -99,7 +99,7 @@
 /* ---------- Rezervace ---------- */
 .booking { padding-block: var(--s-120) var(--s-160); }
 .booking__intro .eyebrow { margin-bottom: 1.25rem; }
-.booking__mail { margin-top: 2rem; font-size: clamp(1.75rem, 3.6vw, 2.75rem); }
+.booking__mail { margin-top: 2rem; font-size: clamp(1.5rem, 2.3vw, 2.125rem); }
 .booking__phone { margin-top: 0.75rem; font-size: 1.25rem; }
 .booking__note { margin-top: 2rem; }
 .booking__form { margin-top: 3.5rem; }
@@ -199,17 +199,16 @@
 .d-hero__grid { row-gap: 2.5rem; align-items: end; }
 .d-hero__text .eyebrow { margin-bottom: 1.25rem; }
 .d-hero__title {
-  font-size: clamp(5.5rem, 20vw, 15rem);
-  font-variation-settings: 'SOFT' 100;
-  line-height: 0.82;
-  letter-spacing: -0.045em;
+  font-size: clamp(5rem, 18vw, 13.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
 }
 .d-hero__title span {
   display: block;
-  margin-top: 0.16em;
-  font-size: 0.3em;
+  margin-top: 0.18em;
+  font-size: 0.32em;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   color: var(--moss-mid);
 }
 .d-hero__lead { max-width: 34rem; margin-top: 2rem; font-size: 1.1875rem; line-height: 1.55; }
@@ -225,10 +224,9 @@
   border-radius: 50%;
   outline: 1px solid var(--moss);
   outline-offset: -7px;
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.25;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
   text-align: center;            /* razítko — vycentrované záměrně */
   color: var(--moss);
   transform: rotate(-6deg);
@@ -240,7 +238,7 @@
     justify-self: end;
     width: 12rem;
     margin-bottom: 1.5rem;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -249,10 +247,10 @@
   margin-top: var(--s-72);
   padding-block: 0.9rem 1rem;
   border-block: 1px solid var(--line-strong);
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  line-height: 1.3;
+  font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
   color: var(--moss);
 }
 @media (min-width: 1024px) {
@@ -260,44 +258,41 @@
 }
 
 /* ---------- Jsem jedna z vás ---------- */
-.me { overflow-x: clip; padding-block: var(--s-120) var(--s-72); }
+.me { padding-block: var(--s-96) var(--s-72); border-top: 1px solid var(--line); }
 .me .grid { row-gap: 2.5rem; align-items: center; }
 .me__hello {
   max-width: none;
-  font-family: var(--f-display);
-  font-style: italic;
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-variation-settings: 'SOFT' 100;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   color: var(--moss);
 }
 .me__body { max-width: 32ch; margin-top: 1.25rem; font-size: 1.3rem; line-height: 1.5; }
 .me__body strong { font-weight: 600; }
 .me__name { margin-top: 1.5rem; }
+/* portrét drží uvnitř mřížky — od okraje okna ho dělí okraj stránky */
 .me__photo {
-  width: 82%;
-  margin-left: auto;
-  margin-right: calc(-1 * var(--gutter));
+  width: min(78%, 22rem);
+  justify-self: end;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 22%;
-  border-radius: 2px 0 0 2px;
 }
 @media (min-width: 1024px) {
   .me__text { grid-column: 2 / 7; }
   .me__photo {
-    grid-column: 8 / 13;
-    width: 86%;
-    max-height: 86vh;
-    margin-right: calc(-1 * var(--bleed));
+    grid-column: 8 / 12;
+    justify-self: stretch;
+    width: 100%;
+    max-height: 80vh;
   }
 }
 
 /* ---------- Celostní péče (diagram z letáku) ---------- */
-.holistic { padding-block: var(--s-96) var(--s-120); border-top: 1px solid var(--line); }
+.holistic { padding-block: var(--s-120) var(--s-96); }
 .holistic .grid { row-gap: 3rem; align-items: center; }
-.holistic h2 .eq { font-style: normal; color: var(--clay-ink); }
+.holistic h2 .eq { color: var(--clay-ink); }
 .venn {
   position: relative;
   width: min(420px, 100%);

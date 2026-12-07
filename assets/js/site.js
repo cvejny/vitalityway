@@ -46,6 +46,23 @@
     });
   }
 
+  // ---- Služby (salon): rozklikávací řádky s popisem, fotkami a cenou ----
+  // V HTML jsou panely otevřené (funguje i bez JS), tady se při načtení zavřou.
+  document.querySelectorAll('.svc__toggle').forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    var item = btn.closest('.svc');
+    if (!panel) return;
+    var setOpen = function (open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      if (item) item.classList.toggle('is-open', open);
+    };
+    setOpen(false);
+    btn.addEventListener('click', function () {
+      setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
   // ---- Otevírací doba (salon): zvýraznit dnešek a doplnit stav ----
   // Čas se bere v pražském pásmu, aby seděl i návštěvníkům odjinud.
   var table = document.querySelector('.hours');

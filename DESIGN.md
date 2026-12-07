@@ -13,7 +13,7 @@ Jeden systém pro celý web, dvě barevná témata:
 | `assets/css/site.css` | tokeny, téma `.theme-wine`, písmo, mřížka, hlavička, patička, sdílené komponenty, pohyb |
 | `assets/css/salon.css` | sekce hlavní stránky |
 | `assets/css/seminare.css` | výpis seminářů, rezervační formulář, detail semináře |
-| `assets/js/site.js` | hlavička, menu, stav otevírací doby, předvýběr semináře, odhalení nadpisů |
+| `assets/js/site.js` | hlavička, menu, rozklikávání služeb, stav otevírací doby, předvýběr semináře, odhalení nadpisů |
 
 Každá část `site.js` se spustí jen tam, kde má na stránce své prvky.
 
@@ -26,13 +26,13 @@ Každá část `site.js` se spustí jen tam, kde má na stránce své prvky.
 | `--ink` | `#1B2019` | běžný text |
 | `--ink-soft` | `#4C5449` | utlumený text, eyebrow, popisy (6,9 : 1 na paper) |
 | `--moss` | `#2F4232` | nadpisy, invertované sekce (Semináře, patička), focus |
-| `--moss-mid` | `#4A6A47` | čísla služeb, kurzíva v mottu, hover |
+| `--moss-mid` | `#4A6A47` | čísla služeb, podtitul „v souvislostech“ na detailu semináře, poznámky |
 | `--paper` | `#F5F0E6` | hlavní pozadí |
-| `--paper-dim` | `#E7E0D1` | hairliny, rámečky galerie |
+| `--paper-dim` | `#E7E0D1` | hairliny, prázdné rámečky na fotky služeb |
 | `--line-strong` | `#CFC6B3` | silnější hairliny (řádky služeb, tabulka) |
 | `--wash` | `#D8DFD2` | hover řádku služby |
 | `--clay` | `#B27A5F` | **jen netextové** akcenty: lomítko u štítku, linka pod e-mailem, tečka „zavřeno“ |
-| `--clay-ink` | `#8F5A40` | akcent pro **text a CTA**: tlačítko „Objednat se“, číslo služby na hover, štítek „dnes“ |
+| `--clay-ink` | `#8F5A40` | akcent pro **text a CTA**: tlačítko „Objednat se“, číslo otevřené služby / na hover, štítek „dnes“ |
 
 Téma seminářů (`.theme-wine`) mění: `--ink #261B1D`, `--ink-soft #5B4A4E`,
 `--moss #5A2634` (vínová), `--moss-mid #8A4A57`, `--paper #F4EADC` (krémová z letáků),
@@ -47,30 +47,36 @@ Pravidla:
   výpis → Pro profesionály, detail → Rezervace. Patička je tmavá vždy.
   Uvnitř `.invert` se tokeny `--ink`, `--ink-soft`, `--line…` samy přepnou na světlé.
 - Tlačítko na tmavé ploše je papírové (clay by tam neměl kontrast).
+- **Logo** se nikdy nepřepisuje písmem, nepřebarvuje ani nefiltruje — vždy obrázky
+  z originálu (zelená listů a nápisu `#587E3F`, šedozelený profil `#567475`):
+  - `assets/img/logo.png` — samotná ikona (průhledná), hlavička + favicon,
+  - `assets/img/logo-text.png` — nápis VITALITY WAY (průhledný, 564×64), hlavička vedle ikony,
+  - `assets/img/logo-full.png` — celé logo (ikona nad nápisem) na bílém, 400×400;
+    na tmavém pozadí (patička) se zobrazí v bílém kolečku (`border-radius: 50%`).
 
 ## 2. Písmo
 
-- **Fraunces** (variabilní: `opsz` 9–144, `wght` 300–600, `SOFT` 0–100) — nadpisy,
-  čísla, citáty, e-mail. `font-optical-sizing: auto`, `SOFT` 50, v kurzívě 100.
-- **Archivo** (`wght` 400–600) — text, navigace, UI, tabulky.
+**Jedno písmo pro celý web: Archivo** (variabilní `wght` 400–600) — nadpisy, text,
+navigace, tabulky, čísla (logo je obrázek, viz pravidla loga výše). Hierarchie jen velikostí,
+řezem (400 text, 500 nadpisy) a prostrkáním. **Kurzíva se nepoužívá** a v nadpisech se nemíchají dvě
+písma ani dva styly (žádné `<em>` v nadpisech).
+
 - Načítání: Google Fonts, `preconnect` + `display=swap`, subsety latin + latin-ext
-  (česká diakritika ověřená vizuálně: ě š č ř ž ý á í é ů ú ň ť ď Ó Ů Ě).
-- Proti poskočení textu při načtení: `Fraunces Fallback` (Georgia) a
-  `Archivo Fallback` (Arial) s upravenou metrikou.
-- **Zakázané:** Inter, Poppins, Montserrat, Lato, Open Sans, Nunito, Raleway,
-  Playfair Display + sans.
+  (česká diakritika: ě š č ř ž ý á í é ů ú ň ť ď Ó Ů Ě).
+- Proti poskočení textu při načtení: `Archivo Fallback` (Arial s upravenou metrikou).
+- Druhé písmo nepřidávat. **Zakázané:** Inter, Poppins, Montserrat, Lato, Open Sans,
+  Nunito, Raleway.
 
-| Úroveň | Velikost | Řádkování | Prostrkání |
-| --- | --- | --- | --- |
-| H1 | `clamp(2.75rem, 6vw, 5.5rem)` | 0,98 | −0,02em |
-| H2 | `clamp(2rem, 3.5vw, 3.25rem)` | 1,05 | −0,015em |
-| H3 | `1.375rem` | 1,2 | — |
-| body | `1.0625rem` | 1,65 | max 62ch |
-| eyebrow | `0.75rem`, verzálky, Archivo | — | 0,14em |
-| motto | `clamp(2.6rem, 7.4vw, 7.25rem)`, Fraunces 300 | 0,98 | −0,035em |
+| Úroveň | Velikost | Řez | Řádkování | Prostrkání |
+| --- | --- | --- | --- | --- |
+| H1 | `clamp(2.75rem, 6vw, 5.5rem)` | 500 | 1 | −0,035em |
+| H2 | `clamp(2rem, 3.5vw, 3.25rem)` | 500 | 1,08 | −0,03em |
+| H3 | `1.375rem` | 500 | 1,25 | −0,01em |
+| body | `1.0625rem` | 400 | 1,65 | max 62ch |
+| eyebrow | `0.75rem`, verzálky | 500 | 1,4 | 0,14em |
+| motto | `clamp(2.4rem, 6.8vw, 6.5rem)` | 400 | 1 | −0,045em |
+| e-mail (`.big-mail`) | `clamp(1.75rem, 3.9vw, 3.25rem)` | 500 | 1,1 | −0,035em |
 
-- V nadpisu sekce je **jedno slovo kurzivou** (*v souvislostech*, *zažijete*,
-  *workshopy*, *salonu*, *Objednejte*).
 - Zlomy nadpisů ručně přes `<br>` + `text-wrap: balance`.
 - Čísla (služby, časy, tiráž): `.tnum` = `tabular-nums lining-nums`.
 
@@ -79,8 +85,8 @@ Pravidla:
 - `.wrap` max 1280 px, okraj `--gutter` 24 px (mobil) / 32 px (od 1024 px).
 - `.grid` = 12 sloupců, mezera = `--gutter`. Na mobilu jde vše přes celou
   šíři, umístění do sloupců se zapíná od 1024 px.
-- Text ve sloupcích **2–7** (u úvodu 1–7 mezi 1024–1279 px), obrázky **8–12**
-  s přesahem k okraji okna přes `--bleed`.
+- Text ve sloupcích **2–7** (u úvodu 1–7 mezi 1024–1279 px), obrázky **8–12**.
+  Fotky jsou vždy uvnitř mřížky — žádný přesah k okraji okna.
 - Vše zarovnané vlevo. Vycentrované nic.
 - Vertikální rytmus je **záměrně nepravidelný** (tokeny `--s-72/96/120/160`):
 
@@ -90,7 +96,6 @@ Pravidla:
 | Motto | 72 / 96 |
 | Služby | 72 / 120 |
 | Semináře | 160 / 120 |
-| Galerie | 96 / 72 |
 | Kontakt | 120 / 160 |
 
 | Výpis seminářů | Nahoře / dole |
@@ -101,8 +106,8 @@ Pravidla:
 
 | Detail semináře | Nahoře / dole |
 | --- | --- |
-| Jsem jedna z vás | 120 / 72 |
-| Celostní péče | 96 / 120 |
+| Celostní péče | 120 / 96 |
+| Jsem jedna z vás | 96 / 72 |
 | Program | 72 / 120 |
 | Praktické informace | 96 / 72 |
 | Rezervace | 160 / 120 |
@@ -116,15 +121,15 @@ Pravidla:
 
 | Třída | Co to je | Kde |
 | --- | --- | --- |
-| `.sec-head` | eyebrow + nadpis vlevo, úvodní odstavec vpravo | služby, galerie, skupiny seminářů, program |
+| `.sec-head` | eyebrow + nadpis vlevo, úvodní odstavec vpravo | služby, skupiny seminářů, program |
 | `.colophon` | tiráž: hairline + mikro-řádek vpravo | pod úvodem salonu a výpisu seminářů |
-| `.svc-list` / `.svc` | řádky přes celou šíři: číslo · název · popis, hover | služby salonu, program semináře |
+| `.svc-list` / `.svc` | řádky přes celou šíři: číslo · název · popis, hover; varianta `.svc--more` jde rozkliknout (salon.css) | služby salonu, program semináře |
 | `.ledger` | tabulka s hairlinami (dny/údaje vlevo, hodnoty vpravo) | otevírací doba, praktické informace |
 | `.invert` | tmavá sekce | viz výše |
 | `.blocks` / `.block` | dva velké typografické bloky dělené svislou hairline, celý blok je odkaz | semináře na salonu, úvod výpisu |
-| `.big-mail` | e-mail ve Fraunces jako hlavní prvek | kontakt, rezervace |
-| `.note` | kurzívní poznámka ve Fraunces | „Budu ráda…“, „Fotografie salonu připravujeme.“ |
-| `.tbd` | údaj, který se doplní („upřesníme“) | semináře |
+| `.big-mail` | velký e-mail jako hlavní prvek | kontakt, rezervace |
+| `.note` | krátká poznámka (500, `--moss-mid`) | „Budu ráda, pokud se potkáme!“ |
+| `.tbd` | údaj, který se doplní („upřesníme“, „doplníme“) | semináře, panely služeb |
 | `.u-link` / `.u-hover` | odkazy s 1px linkou, která na hover „přejede“ | všude |
 
 ## 5. Sekce — co je kde
@@ -133,13 +138,16 @@ Pravidla:
 - **Úvod:** text vlevo, vpravo jedna fotka z ošetření (3:4, max 24 rem).
   Pod tím tiráž s adresou a hodinami.
 - **O mně:** text ve sloupcích 2–6, vpravo sticky svislý štítek, menší portrét Věry
-  (4:5, max 13 rem) a pod ním poznámkový aparát.
+  (4:5, max 13 rem) a pod ním poznámkový aparát (Komerční salon → Yellow Rose,
+  Odborná poradkyně → JUST a Nahrin, depilační kosmetika, doplňky stravy, bylinná péče).
 - **Motto:** předimenzovaný citát přes celou šíři.
-- **Služby:** `.svc-list` 01–06. Žádné ikony — číslo je ikona.
+- **Služby:** `.svc-list` 01–06. Každý řádek jde rozkliknout (`.svc--more`):
+  klikací je celá hlavička (číslo · název · popis · +/−), panel má popis, cenu
+  (`.svc__price`) a tři rámečky na fotky 4:5 (`.frame`, dokud jsou prázdné, mají
+  jemné šrafování). Texty, ceny a fotky se doplní — návod je v komentáři v HTML.
+  Bez JS zůstanou panely otevřené; skript je při načtení zavře
+  (`aria-expanded`, `hidden`).
 - **Semináře:** `.invert` + `.blocks`.
-- **Galerie:** 5 rámečků (3:4, 4:3, 1:1, 3:4, 4:3) s jemným šrafováním a číslem.
-  Fotku stačí vložit `<img>` do `<figure class="frame">` — ořez, poměr i schování
-  čísla a textury zařídí CSS (`.frame:has(img)`). Návod je v komentáři v HTML.
 - **Kontakt:** `.big-mail` s předmětem „Rezervace — Vitality Way“, otevírací doba
   jako `.ledger`; JS zvýrazní dnešek a doplní stav (pražský čas). Víkend v tabulce
   není, proto se tam stav nezobrazí.
@@ -151,16 +159,17 @@ Pravidla:
 - **Rezervace:** vlevo kontakt (`.big-mail`, telefon, poznámka), vpravo formulář
   jako papírová přihláška — pole jsou jen linky.
 
-**Detail semináře** (pořadí podle letáku)
+**Detail semináře**
 - **Úvod:** obří „Pleť“, razítko „Prohlubte svou odbornost…“ (kolečko z letáku,
   jediný záměrně vycentrovaný a pootočený prvek), řádek „Den plný inspirace…“.
-- **Jsem jedna z vás:** text vlevo, portrét Věry 4:5 přesahuje k okraji okna.
-- **Celostní péče:** diagram ze 4 kruhů z letáku.
+- **Celostní péče:** diagram ze 4 kruhů z letáku — hned pod úvodem.
+- **Jsem jedna z vás:** text vlevo, portrét Věry 4:5 ve sloupcích 8–11 (uvnitř
+  mřížky, na mobilu max 22 rem zarovnaný vpravo).
 - **Program:** `.svc-list` 01–04 — stejné řádky jako služby salonu.
 - **Praktické informace:** `.ledger`.
 - **Rezervace:** `.invert`, odkaz na formulář ve výpisu.
 
-**Patička:** tmavá, logo na papírovém kolečku, tiráž, odkazy.
+**Patička:** tmavá, celé logo v bílém kolečku (136 px), tiráž, odkazy.
 
 ## 6. Fotky
 
@@ -173,7 +182,8 @@ Pravidla:
 ## 7. Pohyb — jen tři druhy
 
 1. Fotky v úvodu: `clip-path` odhalení zdola, 700 ms `cubic-bezier(.16,1,.3,1)`, jednou.
-2. Hover: 180–220 ms ease-out (řádky služeb, odkazy, tlačítka).
+2. Hover: 180–220 ms ease-out (řádky služeb, odkazy, tlačítka, ikona +/− u služeb).
+   Panel služby se otevírá bez animace.
 3. Nadpis sekce (třída `.js-reveal`, **jeden na sekci**): opacity + 12 px, 500 ms.
 
 Vše se vypíná pod `prefers-reduced-motion: reduce`. Žádný scroll-jacking,
@@ -193,7 +203,8 @@ preloader ani vlastní kurzor.
 ## 9. Přístupnost a SEO
 
 - Kontrast všech textů ≥ 4,5 : 1 (nejnižší na webu 4,76 : 1 — hvězdička povinného pole).
-- Nadpisy h1 → h2 → h3 bez přeskoků, skip link, `aria-expanded` u menu,
+- Nadpisy h1 → h2 → h3 bez přeskoků, skip link, `aria-expanded` u menu a u služeb
+  (tlačítko uvnitř `<h3>`, celý řádek klikací, focus rámeček kolem celého řádku),
   Escape menu zavře, alt texty u fotek, dekorace `aria-hidden`.
 - `title`, `meta description`, OG tagy na všech stránkách, JSON-LD `BeautySalon`
   na salonu (adresa, e-mail, otevírací doba Po–St a Pá).

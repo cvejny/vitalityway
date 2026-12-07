@@ -18,9 +18,9 @@
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..600;1,400..500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" />
-  <link rel="stylesheet" href="assets/css/site.css?v=2" />
-  <link rel="stylesheet" href="assets/css/salon.css?v=41" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&display=swap" />
+  <link rel="stylesheet" href="assets/css/site.css?v=5" />
+  <link rel="stylesheet" href="assets/css/salon.css?v=42" />
 
   <script type="application/ld+json">
   {
@@ -30,6 +30,7 @@
     "description": "Kosmetický salon — kosmetika, manikúra, pedikúra, depilace a konzultace.",
     "founder": { "@type": "Person", "name": "Věra Formanová" },
     "image": "https://vitalityway.vercel.app/assets/img/osetreni.jpg",
+    "logo": "https://vitalityway.vercel.app/assets/img/logo-full.png",
     "email": "vformanova@centrum.cz",
     "address": {
       "@type": "PostalAddress",
@@ -53,8 +54,8 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a href="index.html" class="brand">
-        <img src="assets/img/logo.png" alt="" width="38" height="38" />
-        <span>Vitality Way</span>
+        <img class="brand__mark" src="assets/img/logo.png" alt="" width="38" height="38" />
+        <img class="brand__text" src="assets/img/logo-text.png" alt="Vitality Way" width="564" height="64" />
       </a>
       <nav aria-label="Hlavní navigace">
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
@@ -63,7 +64,6 @@
         <ul class="menu" id="menu">
           <li><a href="#o-mne" class="u-hover">O&nbsp;mně</a></li>
           <li><a href="#sluzby" class="u-hover">Služby</a></li>
-          <li><a href="#galerie" class="u-hover">Galerie</a></li>
           <li><a href="#kontakt" class="u-hover">Kontakt</a></li>
           <li><a href="vzdelavani.html" class="menu__cross">Semináře a&nbsp;workshopy</a></li>
         </ul>
@@ -78,7 +78,7 @@
       <div class="wrap grid hero__grid">
         <div class="hero__text">
           <p class="eyebrow">Kosmetický salon · Praha&nbsp;5</p>
-          <h1 id="hero-title">Péče o&nbsp;pleť i&nbsp;tělo<br /><em>v&nbsp;souvislostech</em></h1>
+          <h1 id="hero-title">Péče o&nbsp;pleť i&nbsp;tělo<br />v&nbsp;souvislostech</h1>
           <p class="hero__lead">
             V&nbsp;salonu Vitality Way se na pleť ani tělo nedívám izolovaně — při
             ošetření hledám souvislosti, ne jen povrchové řešení.
@@ -138,8 +138,8 @@
               width="1100" height="1650"
               loading="lazy" decoding="async" />
             <dl class="notes">
+              <div><dt>Komerční salon</dt><dd>Yellow Rose</dd></div>
               <div><dt>Odborná poradkyně</dt><dd>JUST a&nbsp;Nahrin Česká republika</dd></div>
-              <div><dt>Profesionální kosmetika</dt><dd>Yellow Rose</dd></div>
               <div><dt>Depilační kosmetika</dt><dd>ALEXANDRIA Professional</dd></div>
               <div><dt>Doplňky stravy</dt><dd>Nahrin</dd></div>
               <div><dt>Bylinná péče</dt><dd>JUST</dd></div>
@@ -154,7 +154,7 @@
     <section class="motto" aria-label="Motto salonu">
       <div class="wrap">
         <blockquote>
-          <p>Péče o&nbsp;tělo i&nbsp;duši<br /><em>s&nbsp;láskou</em> k&nbsp;přírodě.</p>
+          <p>Péče o&nbsp;tělo i&nbsp;duši<br />s&nbsp;láskou k&nbsp;přírodě.</p>
         </blockquote>
       </div>
     </section>
@@ -164,7 +164,7 @@
       <div class="wrap grid sec-head">
         <div class="sec-head__title">
           <p class="eyebrow">Služby</p>
-          <h2 id="sluzby-title" class="js-reveal">Co u&nbsp;mě <em>zažijete</em></h2>
+          <h2 id="sluzby-title" class="js-reveal">Co u&nbsp;mě zažijete</h2>
         </div>
         <p class="sec-head__intro">
           Každá pleť je jedinečná a&nbsp;zaslouží si péči na míru. Nabízím širokou
@@ -173,55 +173,148 @@
       </div>
 
       <div class="wrap">
+        <!--
+          SLUŽBY: každý řádek jde rozkliknout (popis, fotky, cena).
+          Bez JavaScriptu zůstanou panely otevřené, skript je při načtení zavře.
+          - text: místo <p class="tbd">…</p> vložte odstavce <p>…</p>
+          - cena: přepište „doplníme“ v <dd> (a smažte class="tbd")
+          - fotky: prázdný rámeček <div class="frame"></div> nahraďte za
+              <figure class="frame"><img src="assets/img/sluzby/pedikura-1.jpg" alt="Popis fotky" width="800" height="1000" loading="lazy" decoding="async" /></figure>
+            fotka se ořízne na 4:5 a šrafování zmizí; rámečky navíc smažte, další přidejte stejně
+        -->
         <ol class="svc-list">
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">01</span>
-            <h3 class="svc__name">Kosmetická péče na míru</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">01</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-kosmetika">Kosmetická péče na míru</button></h3>
+              <p class="svc__desc">
               Pleť vnímám jako součást celkového stavu těla. Při ošetření využívám
               principy diagnostiky podle tradiční čínské medicíny a&nbsp;profesionální
               kosmetiku Yellow Rose.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-kosmetika">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">02</span>
-            <h3 class="svc__name">Manikúra</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">02</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-manikura">Manikúra</button></h3>
+              <p class="svc__desc">
               Vaše ruce jsou vaší vizitkou. Dopřát si můžete i&nbsp;SPA manikúru —
               kosmetickou péči o&nbsp;ruce a&nbsp;dlaně.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-manikura">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">03</span>
-            <h3 class="svc__name">Přístrojová pedikúra</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">03</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-pedikura">Přístrojová pedikúra</button></h3>
+              <p class="svc__desc">
               Nejen estetika, ale i&nbsp;péče o&nbsp;zdraví chodidel. Zaměřuji se také na
               zarůstající nehty formou rovnátek a&nbsp;na prevenci otlaků a&nbsp;kuřích ok.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-pedikura">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">04</span>
-            <h3 class="svc__name">Depilace cukrovou pastou</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">04</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-depilace">Depilace cukrovou pastou</button></h3>
+              <p class="svc__desc">
               Šetrná a&nbsp;přirozená metoda vhodná i&nbsp;pro tu nejcitlivější pokožku —
               hladká pokožka bez podráždění a&nbsp;bez zbytečné chemie.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-depilace">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">05</span>
-            <h3 class="svc__name">Konzultace</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">05</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-konzultace">Konzultace</button></h3>
+              <p class="svc__desc">
               Pomohu vám najít cestu k&nbsp;přirozené péči o&nbsp;tělo i&nbsp;mysl a&nbsp;ukážu vám,
               jak naslouchat potřebám vašeho organismu.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-konzultace">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
-          <li class="svc">
-            <span class="svc__n tnum" aria-hidden="true">06</span>
-            <h3 class="svc__name">Poradna JUST</h3>
-            <p class="svc__desc">
+          <li class="svc svc--more is-open">
+            <div class="svc__head">
+              <span class="svc__n tnum" aria-hidden="true">06</span>
+              <h3 class="svc__name"><button class="svc__toggle" type="button" aria-expanded="true" aria-controls="sluzba-poradna-just">Poradna JUST</button></h3>
+              <p class="svc__desc">
               Jako odborná poradkyně JUST a&nbsp;Nahrin vám pomohu vybrat přírodní
               produkty se švýcarskou kvalitou, které podpoří vaši pohodu i&nbsp;krásu.
-            </p>
+              </p>
+              <span class="svc__icon" aria-hidden="true"></span>
+            </div>
+            <div class="svc__panel" id="sluzba-poradna-just">
+              <div class="svc__info">
+                <p class="tbd">Podrobný popis doplníme.</p>
+                <dl class="svc__price"><dt>Cena</dt><dd class="tbd">doplníme</dd></dl>
+              </div>
+              <div class="svc__photos">
+                <div class="frame"></div>
+                <div class="frame"></div>
+                <div class="frame"></div>
+              </div>
+            </div>
           </li>
         </ol>
 
@@ -236,7 +329,7 @@
     <!-- ===== SEMINÁŘE A WORKSHOPY — invertovaná sekce ===== -->
     <section class="seminars invert" id="seminare" aria-labelledby="seminare-title">
       <div class="wrap grid">
-        <h2 id="seminare-title" class="seminars__title js-reveal">Semináře a&nbsp;<em>workshopy</em></h2>
+        <h2 id="seminare-title" class="seminars__title js-reveal">Semináře a&nbsp;workshopy</h2>
 
         <div class="blocks">
           <article class="block">
@@ -253,39 +346,12 @@
       </div>
     </section>
 
-    <!-- ===== GALERIE ===== -->
-    <section class="gallery" id="galerie" aria-labelledby="galerie-title">
-      <div class="wrap grid sec-head">
-        <div class="sec-head__title">
-          <p class="eyebrow">Galerie</p>
-          <h2 id="galerie-title" class="js-reveal">Nahlédněte do <em>salonu</em></h2>
-        </div>
-        <p class="note">Fotografie salonu připravujeme.</p>
-      </div>
-
-      <!--
-        FOTKY: do rámečku stačí vložit obrázek, např.
-          <figure class="frame frame--1">
-            <img src="assets/img/galerie-1.jpg" alt="Popis fotky" loading="lazy" decoding="async" width="900" height="1200" />
-          </figure>
-        Číslo a textura se samy schovají, fotka se ořízne do poměru rámečku
-        (1 a 4 = 3:4, 2 a 5 = 4:3, 3 = 1:1). Číslo <span> pak můžete smazat.
-      -->
-      <div class="wrap gallery__frames">
-        <figure class="frame frame--1"><span class="frame__n tnum" aria-hidden="true">01</span></figure>
-        <figure class="frame frame--2"><span class="frame__n tnum" aria-hidden="true">02</span></figure>
-        <figure class="frame frame--3"><span class="frame__n tnum" aria-hidden="true">03</span></figure>
-        <figure class="frame frame--4"><span class="frame__n tnum" aria-hidden="true">04</span></figure>
-        <figure class="frame frame--5"><span class="frame__n tnum" aria-hidden="true">05</span></figure>
-      </div>
-    </section>
-
     <!-- ===== KONTAKT ===== -->
     <section class="contact" id="kontakt" aria-labelledby="kontakt-title">
       <div class="wrap grid">
         <div class="contact__main">
           <p class="eyebrow">Kontakt</p>
-          <h2 id="kontakt-title" class="js-reveal"><em>Objednejte</em> se</h2>
+          <h2 id="kontakt-title" class="js-reveal">Objednejte se</h2>
           <p class="contact__lead">Rezervace a&nbsp;konzultace ráda vyřídím <span class="nowrap">e-mailem</span>. Přijďte se nechat hýčkat a&nbsp;načerpat novou energii.</p>
           <p class="big-mail">
             <a class="u-link" href="mailto:vformanova@centrum.cz?subject=Rezervace%20%E2%80%94%20Vitality%20Way">vformanova<wbr />@centrum.cz</a>
@@ -318,8 +384,7 @@
   <footer class="site-footer">
     <div class="wrap grid footer__inner">
       <div class="footer__brand">
-        <span class="footer__seal"><img src="assets/img/logo.png" alt="" width="38" height="38" /></span>
-        <span class="footer__name">Vitality Way</span>
+        <img class="footer__logo" src="assets/img/logo-full.png" alt="Vitality Way" width="400" height="400" loading="lazy" decoding="async" />
       </div>
       <div class="footer__colophon">
         <p>Kosmetický salon · Věra Formanová</p>
@@ -335,6 +400,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js?v=1"></script>
+  <script src="assets/js/site.js?v=2"></script>
 </body>
 </html>
