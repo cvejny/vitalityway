@@ -12,8 +12,8 @@ Jeden systém pro celý web, dvě barevná témata:
 | --- | --- |
 | `assets/css/site.css` | tokeny, téma `.theme-wine`, písmo, mřížka, hlavička, patička, sdílené komponenty, pohyb |
 | `assets/css/salon.css` | sekce hlavní stránky |
-| `assets/css/seminare.css` | výpis seminářů, rezervační formulář, detail semináře |
-| `assets/js/site.js` | hlavička, menu, rozklikávání služeb, stav otevírací doby, předvýběr semináře, odhalení nadpisů |
+| `assets/css/seminare.css` | výpis seminářů, rezervace (kontakt), detail semináře |
+| `assets/js/site.js` | hlavička, menu, rozklikávání služeb, stav otevírací doby, odhalení nadpisů |
 
 Každá část `site.js` se spustí jen tam, kde má na stránce své prvky.
 
@@ -156,8 +156,10 @@ písma ani dva styly (žádné `<em>` v nadpisech).
 - **Úvod:** nadpis + `.blocks` s kategoriemi + tiráž s kontaktem.
 - **Skupiny:** rozpis jako tabulka (název a popis · termín · kapacita · cena · odkazy).
   Na mobilu se řádek složí pod sebe a popisky se ukážou u hodnot.
-- **Rezervace:** vlevo kontakt (`.big-mail`, telefon, poznámka), vpravo formulář
-  jako papírová přihláška — pole jsou jen linky.
+- **Rezervace:** kontakt (`.big-mail`, telefon, poznámka). Vlastní formulář na webu
+  není — rezervace půjdou přes rezervační formulář, který dodá klientka. Až bude,
+  doplní se jeho adresa do odkazů „Rezervovat“ a do připraveného (zakomentovaného)
+  tlačítka „Rezervační formulář“; návod je v komentářích v HTML.
 
 **Detail semináře**
 - **Úvod:** obří „Pleť“, razítko „Prohlubte svou odbornost…“ (kolečko z letáku,
@@ -167,7 +169,7 @@ písma ani dva styly (žádné `<em>` v nadpisech).
   mřížky, na mobilu max 22 rem zarovnaný vpravo).
 - **Program:** `.svc-list` 01–04 — stejné řádky jako služby salonu.
 - **Praktické informace:** `.ledger`.
-- **Rezervace:** `.invert`, odkaz na formulář ve výpisu.
+- **Rezervace:** `.invert`, e-mail a telefon; místo pro tlačítko na rezervační formulář je připravené v komentáři.
 
 **Patička:** tmavá, celé logo v bílém kolečku (136 px), tiráž, odkazy.
 
@@ -202,7 +204,7 @@ preloader ani vlastní kurzor.
 
 ## 9. Přístupnost a SEO
 
-- Kontrast všech textů ≥ 4,5 : 1 (nejnižší na webu 4,76 : 1 — hvězdička povinného pole).
+- Kontrast všech textů ≥ 4,5 : 1.
 - Nadpisy h1 → h2 → h3 bez přeskoků, skip link, `aria-expanded` u menu a u služeb
   (tlačítko uvnitř `<h3>`, celý řádek klikací, focus rámeček kolem celého řádku),
   Escape menu zavře, alt texty u fotek, dekorace `aria-hidden`.

@@ -96,98 +96,16 @@
   .invert .event:hover { background-color: rgba(244, 234, 220, 0.06); }
 }
 
-/* ---------- Rezervace ---------- */
+/* ---------- Rezervace: kontakt (odkaz na rezervační formulář se doplní) ---------- */
 .booking { padding-block: var(--s-120) var(--s-160); }
 .booking__intro .eyebrow { margin-bottom: 1.25rem; }
-.booking__mail { margin-top: 2rem; font-size: clamp(1.5rem, 2.3vw, 2.125rem); }
+.booking .big-mail { margin-top: 2rem; }
 .booking__phone { margin-top: 0.75rem; font-size: 1.25rem; }
+.booking__action { margin-top: 2.5rem; }
 .booking__note { margin-top: 2rem; }
-.booking__form { margin-top: 3.5rem; }
-.booking__form h3 {
-  padding-bottom: 1rem;
-  margin-bottom: 1.75rem;
-  border-bottom: 1px solid var(--line-strong);
-}
 @media (min-width: 1024px) {
-  .booking__intro { grid-column: 2 / 6; }
-  .booking__form { grid-column: 7 / 13; margin-top: 0; }
+  .booking__intro { grid-column: 2 / 10; }
 }
-
-/* formulář jako papírová přihláška: pole jsou linky */
-.order {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.6rem 2rem;
-}
-@media (min-width: 640px) {
-  .order { grid-template-columns: 1fr 1fr; }
-}
-.field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
-.field--full { grid-column: 1 / -1; }
-.order label:not(.consent) {
-  font-size: var(--t-eyebrow);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.req { color: var(--clay-ink); }
-.order input:not([type='checkbox']),
-.order select,
-.order textarea {
-  width: 100%;
-  font: inherit;
-  font-size: 1.0625rem;
-  color: var(--ink);
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  border-radius: 0;
-  padding: 0.45rem 0 0.55rem;
-  transition: border-color var(--t-hover);
-}
-.order textarea {
-  min-height: 7.5rem;
-  margin-top: 0.25rem;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid var(--line-strong);
-  resize: vertical;
-}
-.order input:not([type='checkbox']):focus,
-.order select:focus,
-.order textarea:focus { border-color: var(--moss); }
-/* chyba až poté, co pole uživatel opustí / zkusí odeslat */
-.order input:user-invalid,
-.order select:user-invalid,
-.order textarea:user-invalid { border-color: #a3362a; }
-
-.select-wrap { position: relative; }
-.select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 2rem; cursor: pointer; }
-.select-wrap::after {
-  content: '';
-  position: absolute;
-  right: 0.3rem;
-  top: 50%;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 1px solid var(--moss);
-  border-bottom: 1px solid var(--moss);
-  transform: translateY(-75%) rotate(45deg);
-  pointer-events: none;
-}
-
-.consent { display: flex; align-items: flex-start; gap: 0.8rem; cursor: pointer; }
-.consent input {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 0.25rem;
-  accent-color: var(--moss);
-  cursor: pointer;
-}
-.consent__text { font-size: var(--t-small); line-height: 1.6; color: var(--ink-soft); }
-.consent__text strong { font-weight: 500; color: var(--ink); }
-.order__actions { margin-top: 0.5rem; }
 
 /* ================= DETAIL SEMINÁŘE ================= */
 
